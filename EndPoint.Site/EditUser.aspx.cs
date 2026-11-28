@@ -13,42 +13,38 @@ namespace EndPoint.Site
         public IGetUserById getUserById { get; set; }
         public IUpdateUser updateUser { get; set; }
         public IPersonDataAccess personDataAccess { get; set; }
+        private int _userId => Request.QueryString.GetId();
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack)
                 return;
 
-            if (!string.IsNullOrEmpty(Request.QueryString["id"]))
+            try
             {
-                int userId = Request.GetIntFromQueryString("id");
+                var user = getUserById.Execute(_userId);
 
-                try
+                if (user == null)
                 {
-                    var user = getUserById.Execute(userId);
+                    Response.Redirect("Default.aspx");
+                }
+                else
+                {
+                    var person = personDataAccess.GetById(user.PersonId);
 
-                    if (user == null)
-                    {
-                        Response.Redirect("Default.aspx");
-                    }
-                    else
-                    {
-                        var person = personDataAccess.GetById(user.PersonId);
-
-                        txtbFirstName.Text = person.FirstName;
-                        txtbLastName.Text = person.LastName;
-                        txtbUserName.Text = user.UserName;
-                        txtbPassword.Attributes["value"] = user.Password;
-                    }
+                    txtbFirstName.Text = person.FirstName;
+                    txtbLastName.Text = person.LastName;
+                    txtbUserName.Text = user.UserName;
+                    txtbPassword.Attributes["value"] = user.Password;
                 }
-                catch(AppException ex)
-                {
-                    lblMessege.ShowError(ex.Message);
-                }
-                catch(Exception)
-                {
-                    lblMessege.ShowError("Unexpected error happend. Please try again later!");
-                }
+            }
+            catch(AppException ex)
+            {
+                lblMessege.ShowError(ex.Message);
+            }
+            catch(Exception)
+            {
+                lblMessege.ShowError("Unexpected error happend. Please try again later!");
             }
         }
 
@@ -58,7 +54,7 @@ namespace EndPoint.Site
             {
                 UpdateRequest updateRequest = new UpdateRequest
                 {
-                    Id = Convert.ToInt32(Request.QueryString["id"]),
+                    Id = Convert.ToInt32(_userId),
                     FirstName = txtbFirstName.Text,
                     LastName = txtbLastName.Text,
                     UserName = txtbUserName.Text,
@@ -70,7 +66,7 @@ namespace EndPoint.Site
             }
             catch (AppException ex)
             {
-               lblMessege.ShowError(ex.Message);
+                lblMessege.ShowError(ex.Message);
             }
             catch (Exception)
             {

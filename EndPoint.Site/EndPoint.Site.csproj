@@ -118,7 +118,7 @@
     <Compile Include="EditUser.aspx.designer.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Extensions\IntExtentions.cs" />
+    <Compile Include="Extensions\QueryStringExtentions.cs" />
     <Compile Include="Extensions\WebControlExtensions.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
