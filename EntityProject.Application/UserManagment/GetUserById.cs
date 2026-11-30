@@ -8,8 +8,9 @@ public class GetUserById(IUserDataAccess userDataAccess) : IGetUserById
 {
     public User Execute(int id)
     {
-        id.IsUserIdValidate("userId");
+        if(id.IsPositive())
+            return userDataAccess.GetById(id);
 
-        return userDataAccess.GetById(id);
+        return null;        // then throw excption
     }
 }

@@ -13,7 +13,8 @@ public class Delete(
 {
     void IDeleteUser.Delete(int userId)
     {
-        userId.IsUserIdValidate("userId");
+        if (userId.IsNegetiveOrZero())
+            throw new AppException("Invalid userId!");
 
 
         var user = userDataAccess.GetForUpdate(userId).IsObjectFound("User");
