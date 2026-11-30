@@ -10,9 +10,13 @@ namespace EntityProject.Application.Extensions;
 
 public static class IntExtensions
 {
-    public static void IsUserIdValidate(this int userId, string paraName)
+    public static bool IsPositive(this int number)
     {
-        if (userId <= 0)
-            throw new AppException($"Invalid {paraName}!");
+        return number > 0;
+    }
+
+    public static bool IsNegetiveOrZero(this int number)
+    {
+        return number <= 0;
     }
 }
