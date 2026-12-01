@@ -1,11 +1,9 @@
 ﻿using EntityProject.Application.Interface;
 using EntityProject.Application.UserManagment;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using EntityProject.Domain.Entities;
+using EntityProject.Application.Exceptions;
+using EndPoint.Site.Extensions;
 
 namespace EndPoint.Site
 {
