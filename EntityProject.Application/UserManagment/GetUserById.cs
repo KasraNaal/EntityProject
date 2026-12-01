@@ -11,6 +11,6 @@ public class GetUserById(IUserDataAccess userDataAccess) : IGetUserById
         if(id.IsPositive())
             return userDataAccess.GetById(id);
 
-        return null;        // then throw excption
+        return null;
     }
 }
