@@ -1,12 +1,5 @@
-﻿using EntityProject.Application.PersonManagment;
-using EntityProject.Application.UserManagment;
-using EntityProject.Domain.Interfaces;
-using System;
-using System.Collections.Generic;
+﻿using EntityProject.Domain.Interfaces;
 using System.Linq;
-using System.Security.Permissions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace EntityProject.Application.Extensions;
 

@@ -3,7 +3,6 @@ using EntityProject.Application.Exceptions;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
 using System;
-using System.Security.Authentication;
 using static EntityProject.Application.UserManagment.IUpdateUser;
 
 namespace EndPoint.Site

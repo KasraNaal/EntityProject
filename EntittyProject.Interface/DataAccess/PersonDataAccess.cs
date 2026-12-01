@@ -1,7 +1,6 @@
 ﻿using System.Linq;
 using EntityProject.Application.Interface;
 using EntityProject.Application.PersonManagment;
-using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
 
 namespace EntityProject.Persistence.DataAccess;
