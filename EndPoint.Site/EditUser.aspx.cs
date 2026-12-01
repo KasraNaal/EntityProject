@@ -16,11 +16,11 @@ namespace EndPoint.Site
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (IsPostBack)
-                return;
-
             try
             {
+                if (IsPostBack)
+                    return;
+
                 var user = getUserById.Execute(_userId);
 
                 if (user == null)

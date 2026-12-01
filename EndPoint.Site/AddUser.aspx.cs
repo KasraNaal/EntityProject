@@ -16,22 +16,26 @@ namespace EndPoint.Site
 
         protected void btnSubmitUser_Click(object sender, EventArgs e)
         {
-            UserRegisterRequest user = new UserRegisterRequest
-            {
-                FirstName = txtbFirstName.Text,
-                LastName = txtbLastName.Text,
-                UserName = txtbUserName.Text,
-                Password = txtbPassword.Text
-            };
-
             try
             {
+                UserRegisterRequest user = new UserRegisterRequest
+                {
+                    FirstName = txtbFirstName.Text,
+                    LastName = txtbLastName.Text,
+                    UserName = txtbUserName.Text,
+                    Password = txtbPassword.Text
+                };
+
                 var message = userRegisterService.RegisterUser(user);
                 lblMessege.ShowError(message);
             }
             catch (AppException ex)
             {
                 lblMessege.ShowError(ex.Message);
+            }
+            catch (Exception)
+            {
+                lblMessege.ShowError("An unexpected error occurred!");
             }
         }
 

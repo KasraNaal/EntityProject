@@ -13,15 +13,16 @@ namespace EndPoint.Site
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            
+
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            string userName = txtbUserName.Text;
-            string password = txtbPassword.Text;
             try
             {
+                string userName = txtbUserName.Text;
+                string password = txtbPassword.Text;
+
                 User user = login.Login(new ILogin.Request
                 {
                     UserName = userName,
@@ -30,7 +31,7 @@ namespace EndPoint.Site
 
                 Response.Redirect("Default.aspx");
             }
-            catch(AppException ex)
+            catch (AppException ex)
             {
                 lblMessage.ShowError(ex.Message);
             }
