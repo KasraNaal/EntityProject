@@ -18,6 +18,25 @@ namespace EndPoint.Site
         {
             string userName = txtbUserName.Text;
             string password = txtbPassword.Text;
+            try
+            {
+                User user = login.Login(new ILogin.Request
+                {
+                    UserName = userName,
+                    Password = password
+                });
+
+                Response.Redirect("Default.aspx");
+            }
+            catch(AppException ex)
+            {
+                lblMessage.ShowError(ex.Message);
+            }
+            catch (Exception)
+            {
+                lblMessage.ShowError("An unexpected error occurred. Please try again later.");
+            }
+        }
         }
     }
 }
