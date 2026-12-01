@@ -23,13 +23,6 @@ public class Delete(
         var person = personDataAccess.GetForUpdate(user.PersonId).IsObjectFound("Person");
         personDataAccess.Delete(person);
 
-        try
-        {
-            db.SaveChanges();
-        }
-        catch(Exception ex)
-        {
-            throw new AppException("An unexpected error occurred from the database!", ex);
-        }
+        db.SaveChanges();
     }
 }
