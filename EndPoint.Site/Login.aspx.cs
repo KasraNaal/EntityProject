@@ -9,6 +9,8 @@ namespace EndPoint.Site
 {
     public partial class Login : System.Web.UI.Page
     {
+        public ILogin login { get; set; }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             
@@ -37,6 +39,10 @@ namespace EndPoint.Site
                 lblMessage.ShowError("An unexpected error occurred. Please try again later.");
             }
         }
+
+        protected void btnRegister_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddUser.aspx");
         }
     }
 }
