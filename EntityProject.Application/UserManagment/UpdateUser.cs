@@ -13,24 +13,14 @@ public class UpdateUser(IUserDataAccess userDataAccess, IDb db, IPersonDataAcces
     {
         var user = userDataAccess.GetForUpdate(updateRequest.Id);
 
-        user.IsObjectFound("User");
         user.UserName = updateRequest.UserName;
         user.Password = updateRequest.Password;
         
         var person = personDataAccess.GetForUpdate(user.PersonId);
 
-        person.IsObjectFound("Person");
         person.FirstName = updateRequest.FirstName;
         person.LastName = updateRequest.LastName;
-        
-        try
-        {
-            db.SaveChanges();
-        }
 
-        catch(Exception ex)
-        {
-            throw new AppException("An unexpected error occurred from the database!", ex);
-        }
+        db.SaveChanges();
     }
 }
