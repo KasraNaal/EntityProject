@@ -8,4 +8,5 @@ public interface IUserDataAccess
     User GetForUpdate(int id);
     void Delete(User user);
     User GetById(int id);
+    User GetByUserName(string username);
 }
