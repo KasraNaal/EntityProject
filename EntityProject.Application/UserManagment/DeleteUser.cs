@@ -17,10 +17,19 @@ public class Delete(
             throw new AppException("Invalid userId!");
 
 
-        var user = userDataAccess.GetForUpdate(userId).IsObjectFound("User");
+        var user = userDataAccess.GetForUpdate(userId);
+
+        if (user is null)
+            throw new AppException("User not found!");
+
         userDataAccess.Delete(user);
 
-        var person = personDataAccess.GetForUpdate(user.PersonId).IsObjectFound("Person");
+
+        var person = personDataAccess.GetForUpdate(user.PersonId);
+
+        if (person is null)
+            throw new AppException("Person not found!");
+
         personDataAccess.Delete(person);
 
         db.SaveChanges();
