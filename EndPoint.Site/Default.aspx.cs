@@ -47,7 +47,6 @@ namespace EndPoint.Site
             {
                 lblMessage.ShowError("Unexpected error happend. Please try again later!");
             }
-
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)

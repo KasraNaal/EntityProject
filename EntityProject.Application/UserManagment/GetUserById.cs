@@ -1,5 +1,4 @@
-﻿using EntityProject.Application.Exceptions;
-using EntityProject.Application.Extensions;
+﻿using EntityProject.Application.Extensions;
 using EntityProject.Domain.Entities;
 
 namespace EntityProject.Application.UserManagment;
