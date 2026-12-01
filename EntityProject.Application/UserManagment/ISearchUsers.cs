@@ -14,5 +14,6 @@ public interface ISearchUsers
         public int? Id { get; set; }
         public string Keyword { get; set; }
         public ISearchPerson.Request PersonRequest { get; set; }
+        public string UserName { get; set; }
     }
 }
