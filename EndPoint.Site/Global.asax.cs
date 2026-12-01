@@ -40,6 +40,7 @@ namespace EndPoint.Site
             builder.RegisterType<Delete>().As<IDeleteUser>().InstancePerLifetimeScope();
             builder.RegisterType<UserExist>().As<IIsUserExist>().InstancePerLifetimeScope();
             builder.RegisterType<PersonDataAccess>().As<IPersonDataAccess>().InstancePerLifetimeScope();
+            builder.RegisterType<EntityProject.Application.UserManagment.Login>().As<ILogin>().InstancePerLifetimeScope();
 
             var container = builder.Build();
 
