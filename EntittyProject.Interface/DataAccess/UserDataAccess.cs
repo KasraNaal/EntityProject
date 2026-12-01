@@ -26,4 +26,12 @@ public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
     {
         return searchUsers.Respond(new ISearchUsers.Request { Id = id }).SingleOrDefault();
     }
+
+    public User GetByUserName(string username)
+    {
+        return searchUsers.Respond(new ISearchUsers.Request
+        {
+            Keyword = username
+        }).SingleOrDefault(u => u.UserName == username);
+    }
 }
