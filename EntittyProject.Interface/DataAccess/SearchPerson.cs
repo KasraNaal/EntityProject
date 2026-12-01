@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using EntityProject.Application.Extensions;
 using EntityProject.Application.Interface;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
@@ -24,8 +25,7 @@ public class SearchPerson(IDb db) : ISearchPerson
             return items;
             
 
-        if (request.Id.HasValue)
-            items = items.Where(i => i.Id == request.Id);
+        items = items.FilterById(request.Id);
 
 
         if (!string.IsNullOrEmpty(request.KeyWord))

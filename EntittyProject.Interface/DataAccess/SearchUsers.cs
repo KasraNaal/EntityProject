@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using EntityProject.Application.Extensions;
 using EntityProject.Application.Interface;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
@@ -25,8 +26,7 @@ public class SearchUsers(IDb db, ISearchPerson searchPerson) : ISearchUsers
         if (request == null)
             return items;
 
-        if (request.Id.HasValue)
-            items = items.Where(i => i.Id == request.Id);
+        items = items.FilterById(request.Id);
 
         if (!string.IsNullOrEmpty(request.Keyword))
             items = items.Where(i => i.UserName.Contains(request.Keyword)
