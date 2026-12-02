@@ -8,7 +8,6 @@ namespace EntityProject.Application.Interface
     {
         IQueryable<TEntity> Query<TEntity>() where TEntity : class, IEntity;
         IQueryable<TEntity> Set<TEntity>() where TEntity : class, IEntity;
-
         TEntity Add<TEntity>(TEntity entity) where TEntity : class, IEntity;
         void Delete<TEntity>(TEntity entity) where TEntity : class, IEntity;
         int SaveChanges();
