@@ -9,7 +9,7 @@ public class DataBaseContext : DbContext, IDb
 {
     public DataBaseContext() : base("name=DataBaseContext")
     {
-        Database.SetInitializer<DataBaseContext>(null);
+        Database.SetInitializer(new CreateDatabaseIfNotExists<DataBaseContext>());
     }
 
     public DbSet<User> Users { get; set; }
