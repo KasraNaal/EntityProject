@@ -61,7 +61,8 @@ namespace EndPoint.Site
                 };
 
                 updateUser.Update(updateRequest);
-                Response.Redirect("Default.aspx");
+                Response.Redirect("Default.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
             }
             catch (AppException ex)
             {
