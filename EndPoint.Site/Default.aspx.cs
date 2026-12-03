@@ -1,9 +1,10 @@
-﻿using System;
-using System.Linq;
-using System.Web.UI.WebControls;
-using EndPoint.Site.Extensions;
+﻿using EndPoint.Site.Extensions;
 using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
+using EntityProject.Domain.Entities;
+using System;
+using System.Linq;
+using System.Web.UI.WebControls;
 
 namespace EndPoint.Site
 {
@@ -11,6 +12,8 @@ namespace EndPoint.Site
     {
         public ISearchUsers searchUsers { get; set; }
         public IDeleteUser deleteUser { get; set; }
+        public IExceptionLogService exceptionLogService { get; set; }
+        public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -43,9 +46,17 @@ namespace EndPoint.Site
             {
                 lblMessage.ShowError(ex.Message);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 lblMessage.ShowError("Unexpected error happend. Please try again later!");
+
+                exceptionLogService.LogException(new ExceptionLog
+                {
+                    ExceptionType = (ex.InnerException ?? ex).GetType().Name,
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                    CreatedAt = DateTime.Now
+                });
             }
         }
 

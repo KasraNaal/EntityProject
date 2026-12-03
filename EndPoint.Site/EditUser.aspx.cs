@@ -2,6 +2,7 @@
 using EntityProject.Application.Exceptions;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
+using EntityProject.Domain.Entities;
 using System;
 using static EntityProject.Application.UserManagment.IUpdateUser;
 
@@ -12,6 +13,8 @@ namespace EndPoint.Site
         public IGetUserById getUserById { get; set; }
         public IUpdateUser updateUser { get; set; }
         public IPersonDataAccess personDataAccess { get; set; }
+        public IExceptionLogService exceptionLogService { get; set; }
+        public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
         private int _userId => Request.QueryString.GetId();
 
         protected void Page_Load(object sender, EventArgs e)
@@ -41,9 +44,17 @@ namespace EndPoint.Site
             {
                 lblMessege.ShowError(ex.Message);
             }
-            catch(Exception)
+            catch(Exception ex)
             {
                 lblMessege.ShowError("Unexpected error happend. Please try again later!");
+
+                exceptionLogService.LogException(new ExceptionLog
+                {
+                    ExceptionType = (ex.InnerException ?? ex).GetType().Name,
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                    CreatedAt = DateTime.Now
+                });
             }
         }
 

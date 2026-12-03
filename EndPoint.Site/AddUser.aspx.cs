@@ -1,6 +1,7 @@
 ﻿using EndPoint.Site.Extensions;
 using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
+using EntityProject.Domain.Entities;
 using System;
 
 namespace EndPoint.Site
@@ -8,6 +9,8 @@ namespace EndPoint.Site
     public partial class AddUser : System.Web.UI.Page
     {
         public IUserRegisterService userRegisterService { get; set; }
+        public IExceptionLogService exceptionLogService { get; set; }
+        public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -33,9 +36,17 @@ namespace EndPoint.Site
             {
                 lblMessege.ShowError(ex.Message);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 lblMessege.ShowError("An unexpected error occurred!");
+
+                exceptionLogService.LogException(new ExceptionLog
+                {
+                    ExceptionType = (ex.InnerException ?? ex).GetType().Name,
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                    CreatedAt = DateTime.Now
+                });
             }
         }
 

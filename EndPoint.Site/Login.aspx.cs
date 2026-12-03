@@ -10,6 +10,8 @@ namespace EndPoint.Site
     public partial class Login : System.Web.UI.Page
     {
         public ILogin login { get; set; }
+        public IExceptionLogService exceptionLogService { get; set; }
+        public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -35,9 +37,17 @@ namespace EndPoint.Site
             {
                 lblMessage.ShowError(ex.Message);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 lblMessage.ShowError("An unexpected error occurred. Please try again later.");
+
+                exceptionLogService.LogException(new ExceptionLog
+                {
+                    ExceptionType = (ex.InnerException ?? ex).GetType().Name,
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                    CreatedAt = DateTime.Now
+                });
             }
         }
 
