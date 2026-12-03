@@ -14,12 +14,12 @@ namespace EndPoint.Site
     public class Global : System.Web.HttpApplication, IContainerProviderAccessor
     {
         public static IContainerProvider containerProvider;
-        public IContainerProvider ContainerProvider 
-        { 
+        public IContainerProvider ContainerProvider
+        {
             get
             {
                 return containerProvider;
-            } 
+            }
         }
 
         protected void Application_Start(object sender, EventArgs e)

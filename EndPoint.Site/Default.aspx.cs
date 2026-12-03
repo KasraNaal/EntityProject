@@ -32,7 +32,7 @@ namespace EndPoint.Site
                     int userId = Convert.ToInt32(ids[0]);
 
                     deleteUser.Delete(userId);
-                    
+
                 }
 
                 else if (e.CommandName == "EditUser")

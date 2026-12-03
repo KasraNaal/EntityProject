@@ -25,7 +25,7 @@ public class DataBaseContext : DbContext, IDb
     {
         var entry = base.Entry(entity);
 
-        if(entry.State == EntityState.Detached)
+        if (entry.State == EntityState.Detached)
         {
             base.Set<TEntity>().Attach(entity);
         }

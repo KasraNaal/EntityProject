@@ -36,9 +36,9 @@ public class SearchUsers(IDb db, ISearchPerson searchPerson) : ISearchUsers
 
         if (request.PersonRequest != null)
             items = from user in items
-                join person in searchPerson.Respond(request.PersonRequest)
-                    on user.PersonId equals person.Id
-                select user;
+                    join person in searchPerson.Respond(request.PersonRequest)
+                        on user.PersonId equals person.Id
+                    select user;
 
         return items;
     }

@@ -12,7 +12,7 @@ public class UpdateUser(IUserDataAccess userDataAccess, IDb db, IPersonDataAcces
 
         user.UserName = updateRequest.UserName;
         user.Password = updateRequest.Password;
-        
+
         var person = personDataAccess.GetForUpdate(user.PersonId);
 
         person.FirstName = updateRequest.FirstName;

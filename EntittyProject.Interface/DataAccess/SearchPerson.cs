@@ -22,7 +22,7 @@ public class SearchPerson(IDb db) : ISearchPerson
     {
         if (request is null)
             return items;
-            
+
 
         items = items.FilterById(request.Id);
 

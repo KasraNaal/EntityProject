@@ -40,11 +40,11 @@ namespace EndPoint.Site
                     txtbPassword.Attributes["value"] = user.Password;
                 }
             }
-            catch(AppException ex)
+            catch (AppException ex)
             {
                 lblMessege.ShowError(ex.Message);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 lblMessege.ShowError("Unexpected error happend. Please try again later!");
 

@@ -2,7 +2,7 @@
 
 namespace EntityProject.Application.UserManagment;
 
-public class Validation: IUserValidation
+public class Validation : IUserValidation
 {
     public string PasswordValidation(string password)
     {
@@ -10,6 +10,6 @@ public class Validation: IUserValidation
         {
             return "Your password should be more than 8 characters and contains @";
         }
-        return"Password confirmed";
+        return "Password confirmed";
     }
 }

@@ -1,5 +1,4 @@
 ﻿using EntityProject.Domain.Entities;
-using System;
 
 namespace EntityProject.Application.UserManagment;
 

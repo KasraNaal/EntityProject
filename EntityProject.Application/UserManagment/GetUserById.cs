@@ -7,7 +7,7 @@ public class GetUserById(IUserDataAccess userDataAccess) : IGetUserById
 {
     public User Execute(int id)
     {
-        if(id.IsPositive())
+        if (id.IsPositive())
             return userDataAccess.GetById(id);
 
         return null;
