@@ -74,6 +74,9 @@
     <Compile Include="DataBase-Frist\User.cs">
       <DependentUpon>EntityFrameworkDataModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="EntityConfigurations\LogConfiguration.cs" />
+    <Compile Include="EntityConfigurations\PersonConfiguration.cs" />
+    <Compile Include="EntityConfigurations\UserConfiguration.cs" />
     <Compile Include="Migrations\202611050752135_Init.cs" />
     <Compile Include="Migrations\202611050752135_Init.Designer.cs">
       <DependentUpon>202611050752135_Init.cs</DependentUpon>
