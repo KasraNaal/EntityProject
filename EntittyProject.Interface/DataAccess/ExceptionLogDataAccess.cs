@@ -9,5 +9,7 @@ public class ExceptionLogDataAccess(IDb db) : IExceptionLogDataAccess
     public void Create(ExceptionLog exceptionLog)
     {
         db.Add(exceptionLog);
+
+        db.SaveChanges();
     }
 }

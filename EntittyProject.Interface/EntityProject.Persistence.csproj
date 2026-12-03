@@ -77,11 +77,6 @@
     <Compile Include="EntityConfigurations\LogConfiguration.cs" />
     <Compile Include="EntityConfigurations\PersonConfiguration.cs" />
     <Compile Include="EntityConfigurations\UserConfiguration.cs" />
-    <Compile Include="Migrations\202611050752135_Init.cs" />
-    <Compile Include="Migrations\202611050752135_Init.Designer.cs">
-      <DependentUpon>202611050752135_Init.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -105,11 +100,6 @@
       <Project>{72e20837-60b3-488a-8e16-bd0974f1fcbc}</Project>
       <Name>EntityProject.Domain</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Migrations\202611050752135_Init.resx">
-      <DependentUpon>202611050752135_Init.cs</DependentUpon>
-    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
