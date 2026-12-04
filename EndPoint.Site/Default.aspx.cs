@@ -105,5 +105,11 @@ namespace EndPoint.Site
             dgvShowUsers.DataSource = result;
             dgvShowUsers.DataBind();
         }
+
+        protected void btnLogOut_Click(object sender, EventArgs e)
+        {
+
+            Response.Redirect("Login.aspx");
+        }
     }
 }
