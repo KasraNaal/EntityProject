@@ -94,6 +94,7 @@
     <Content Include="AddUser.aspx" />
     <Content Include="Default.aspx" />
     <Content Include="EditUser.aspx" />
+    <Content Include="ExceptionLog.aspx" />
     <Content Include="Global.asax" />
     <Content Include="JS\app.js" />
     <Content Include="Login.aspx" />
@@ -120,6 +121,13 @@
     </Compile>
     <Compile Include="EditUser.aspx.designer.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ExceptionLog.aspx.cs">
+      <DependentUpon>ExceptionLog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ExceptionLog.aspx.designer.cs">
+      <DependentUpon>ExceptionLog.aspx</DependentUpon>
     </Compile>
     <Compile Include="Extensions\QueryStringExtentions.cs" />
     <Compile Include="Extensions\WebControlExtensions.cs" />
