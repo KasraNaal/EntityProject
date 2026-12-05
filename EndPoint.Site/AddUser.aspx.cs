@@ -2,6 +2,7 @@
 using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
+using EntityProject.Persistence.DataBase_Frist;
 using System;
 
 namespace EndPoint.Site
@@ -9,8 +10,6 @@ namespace EndPoint.Site
     public partial class AddUser : BasePage
     {
         public IUserRegisterService userRegisterService { get; set; }
-        public IExceptionLogService exceptionLogService { get; set; }
-        public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -19,7 +18,7 @@ namespace EndPoint.Site
 
         protected void btnSubmitUser_Click(object sender, EventArgs e)
         {
-            try
+            TryCatchException(() =>
             {
                 UserRegisterRequest user = new UserRegisterRequest
                 {
@@ -31,23 +30,10 @@ namespace EndPoint.Site
 
                 var message = userRegisterService.RegisterUser(user);
                 lblMessege.ShowError(message);
-            }
-            catch (AppException ex)
-            {
-                lblMessege.ShowError(ex.Message);
-            }
-            catch (Exception ex)
-            {
-                lblMessege.ShowError("An unexpected error occurred!");
+            }, 
+            lblMessege
+            );
 
-                exceptionLogService.LogException(new Log
-                {
-                    ExceptionType = (ex.InnerException ?? ex).GetType().Name,
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                    CreatedAt = DateTime.Now
-                });
-            }
         }
 
         protected void Back_Click(object sender, EventArgs e)

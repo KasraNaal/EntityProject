@@ -12,8 +12,6 @@ namespace EndPoint.Site
     {
         public ISearchUsers searchUsers { get; set; }
         public IDeleteUser deleteUser { get; set; }
-        public IExceptionLogService exceptionLogService { get; set; }
-        public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -23,7 +21,7 @@ namespace EndPoint.Site
 
         protected void dgvShowUsersRowCommand(object sender, GridViewCommandEventArgs e)
         {
-            try
+            TryCatchException(() =>
             {
                 if (e.CommandName == "DeleteUser")
                 {
@@ -41,23 +39,9 @@ namespace EndPoint.Site
 
                     Response.Redirect($"EditUser.aspx?id={userId}");
                 }
-            }
-            catch (AppException ex)
-            {
-                lblMessage.ShowError(ex.Message);
-            }
-            catch (Exception ex)
-            {
-                lblMessage.ShowError("Unexpected error happend. Please try again later!");
-
-                exceptionLogService.LogException(new Log
-                {
-                    ExceptionType = (ex.InnerException ?? ex).GetType().Name,
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                    CreatedAt = DateTime.Now
-                });
-            }
+            },
+            lblMessage
+            );
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)
