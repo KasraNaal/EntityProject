@@ -111,5 +111,10 @@ namespace EndPoint.Site
 
             Response.Redirect("Login.aspx");
         }
+
+        protected void btnLog_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("ExceptionLog.aspx");
+        }
     }
 }
