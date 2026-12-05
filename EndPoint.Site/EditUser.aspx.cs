@@ -8,7 +8,7 @@ using static EntityProject.Application.UserManagment.IUpdateUser;
 
 namespace EndPoint.Site
 {
-    public partial class EditUser : System.Web.UI.Page
+    public partial class EditUser : BasePage
     {
         public IGetUserById getUserById { get; set; }
         public IUpdateUser updateUser { get; set; }

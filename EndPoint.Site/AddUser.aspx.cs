@@ -6,7 +6,7 @@ using System;
 
 namespace EndPoint.Site
 {
-    public partial class AddUser : System.Web.UI.Page
+    public partial class AddUser : BasePage
     {
         public IUserRegisterService userRegisterService { get; set; }
         public IExceptionLogService exceptionLogService { get; set; }
