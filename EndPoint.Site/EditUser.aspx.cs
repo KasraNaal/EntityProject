@@ -48,7 +48,7 @@ namespace EndPoint.Site
             {
                 lblMessege.ShowError("Unexpected error happend. Please try again later!");
 
-                exceptionLogService.LogException(new ExceptionLog
+                exceptionLogService.LogException(new Log
                 {
                     ExceptionType = (ex.InnerException ?? ex).GetType().Name,
                     Message = ex.Message,

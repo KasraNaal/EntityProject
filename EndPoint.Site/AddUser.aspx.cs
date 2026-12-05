@@ -40,7 +40,7 @@ namespace EndPoint.Site
             {
                 lblMessege.ShowError("An unexpected error occurred!");
 
-                exceptionLogService.LogException(new ExceptionLog
+                exceptionLogService.LogException(new Log
                 {
                     ExceptionType = (ex.InnerException ?? ex).GetType().Name,
                     Message = ex.Message,

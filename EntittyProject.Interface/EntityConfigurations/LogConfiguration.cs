@@ -3,7 +3,7 @@ using System.Data.Entity.ModelConfiguration;
 
 namespace EntityProject.Persistence.EntityConfigurations;
 
-public class LogConfiguration : EntityTypeConfiguration<ExceptionLog>
+public class LogConfiguration : EntityTypeConfiguration<Log>
 {
     public LogConfiguration()
     {

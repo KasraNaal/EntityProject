@@ -72,7 +72,7 @@ namespace EndPoint.Site
 
                 var createLog = containerProvider.RequestLifetime.Resolve<IExceptionLogService>();
 
-                createLog.LogException(new ExceptionLog
+                createLog.LogException(new Log
                 {
                     ExceptionType = exception.GetType().FullName,
                     Message = exception.Message,

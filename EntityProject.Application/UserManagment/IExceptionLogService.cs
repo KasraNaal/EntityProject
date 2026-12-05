@@ -4,5 +4,5 @@ namespace EntityProject.Application.UserManagment;
 
 public interface IExceptionLogService
 {
-    void LogException(ExceptionLog exceptionLog);
+    void LogException(Log exceptionLog);
 }
