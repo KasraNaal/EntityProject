@@ -1,7 +1,4 @@
-﻿using EndPoint.Site.Extensions;
-using EntityProject.Application.Exceptions;
-using EntityProject.Application.UserManagment;
-using EntityProject.Domain.Entities;
+﻿using EntityProject.Application.UserManagment;
 using System;
 using System.Linq;
 using System.Web.UI.WebControls;

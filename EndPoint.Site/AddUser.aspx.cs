@@ -1,8 +1,5 @@
 ﻿using EndPoint.Site.Extensions;
-using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
-using EntityProject.Domain.Entities;
-using EntityProject.Persistence.DataBase_Frist;
 using System;
 
 namespace EndPoint.Site
@@ -30,7 +27,7 @@ namespace EndPoint.Site
 
                 var message = userRegisterService.RegisterUser(user);
                 lblMessege.ShowError(message);
-            }, 
+            },
             lblMessege
             );
 

@@ -1,8 +1,6 @@
 ﻿using EndPoint.Site.Extensions;
-using EntityProject.Application.Exceptions;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
-using EntityProject.Domain.Entities;
 using System;
 using static EntityProject.Application.UserManagment.IUpdateUser;
 

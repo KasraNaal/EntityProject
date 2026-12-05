@@ -1,5 +1,4 @@
-﻿using EntityProject.Application.Interface;
-using EntityProject.Application.UserManagment;
+﻿using EntityProject.Application.UserManagment;
 using System;
 using EntityProject.Domain.Entities;
 using EntityProject.Application.Exceptions;
