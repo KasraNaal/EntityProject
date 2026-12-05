@@ -3,7 +3,7 @@ using System;
 
 namespace EntityProject.Domain.Entities;
 
-public class ExceptionLog : IEntity
+public class Log : IEntity
 {
     public int Id { get; set; }
     public string ExceptionType { get; set; }
