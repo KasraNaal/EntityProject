@@ -57,6 +57,47 @@
             .ellipsis-wrapper:hover .hover-full-text {
                 display: block;
             }
+
+            .custom-pager > td {
+                border: none !important;
+                background-color: transparent !important;
+                padding-top: 15px !important;
+            }
+
+            .custom-pager table {
+                margin: 0 auto;
+            }
+
+                .custom-pager table td {
+                    border: none !important;
+                    padding: 0 3px !important;
+                    background-color: transparent !important;
+                }
+
+            .custom-pager a {
+                display: inline-block;
+                padding: 6px 12px;
+                background-color: #212529;
+                color: #ffffff;
+                border: 1px solid #495057;
+                border-radius: 5px;
+                text-decoration: none;
+            }
+
+                .custom-pager a:hover {
+                    background-color: #0d6efd;
+                    border-color: #0d6efd;
+                }
+
+            .custom-pager span {
+                display: inline-block;
+                padding: 6px 12px;
+                background-color: #0d6efd;
+                color: #ffffff;
+                border: 1px solid #0d6efd;
+                border-radius: 5px;
+                font-weight: bold;
+            }
         </style>
 
         <div style="width: fit-content; margin: 40px auto;">
