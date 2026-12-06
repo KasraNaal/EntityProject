@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using Autofac.Integration.Web;
+using EndPoint.Site.Helper;
 using EntityProject.Application.Interface;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
@@ -63,28 +64,9 @@ namespace EndPoint.Site
 
         protected void Application_Error(object sender, EventArgs e)
         {
-            try
-            {
-                var context = HttpContext.Current;
-                var exception = Server.GetLastError();
+            var exception = Server.GetLastError();
 
-                var containerProvider = ((IContainerProviderAccessor)context.ApplicationInstance).ContainerProvider;
-
-                var createLog = containerProvider.RequestLifetime.Resolve<IExceptionLogService>();
-
-                createLog.LogException(new Log
-                {
-                    ExceptionType = exception.GetType().FullName,
-                    Message = exception.Message,
-                    StackTrace = exception.ToString(),
-                    CreatedAt = DateTime.Now
-                });
-
-            }
-            catch
-            {
-
-            }
+            ExceptionLogHelper.ExceptionHelper(exception);
         }
 
         protected void Session_End(object sender, EventArgs e)
