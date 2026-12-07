@@ -351,3 +351,7 @@ FodyWeavers.xsd
 # NuGet package files
 *.nupkg
 *.snupkg
+
+
+# Error logs folder
+Errors/
