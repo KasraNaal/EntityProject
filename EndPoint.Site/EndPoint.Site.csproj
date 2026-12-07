@@ -95,6 +95,7 @@
     <Content Include="BasePage.aspx" />
     <Content Include="Default.aspx" />
     <Content Include="EditUser.aspx" />
+    <Content Include="Error.aspx" />
     <Content Include="ExceptionLog.aspx" />
     <Content Include="Global.asax" />
     <Content Include="JS\app.js" />
@@ -129,6 +130,13 @@
     </Compile>
     <Compile Include="EditUser.aspx.designer.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error.aspx.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error.aspx.designer.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
     </Compile>
     <Compile Include="ExceptionLog.aspx.cs">
       <DependentUpon>ExceptionLog.aspx</DependentUpon>
