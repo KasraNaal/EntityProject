@@ -64,9 +64,12 @@ namespace EndPoint.Site
 
         protected void Application_Error(object sender, EventArgs e)
         {
-            var exception = Server.GetLastError();
-
-            ExceptionLogHelper.ExceptionHelper(exception);
+            var exception = Server.GetLastError()?.GetBaseException();
+            if (exception != null)
+            {
+                Server.ClearError();
+                ExceptionLogHelper.ExceptionHelper(exception);
+            }
         }
 
         protected void Session_End(object sender, EventArgs e)
