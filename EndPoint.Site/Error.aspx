@@ -11,6 +11,7 @@
     <form id="form1" runat="server">
         <div class="d-flex justify-content-center align-items-center vh-100 text-center">
             <h2 class="card-title text-danger">Please contact with support team.</h2>
+            <p class="card-title text-danger"></p>
         </div>
     </form>
 </body>
