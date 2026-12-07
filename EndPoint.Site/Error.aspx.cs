@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data.SqlClient;
 
 namespace EndPoint.Site
 {
@@ -10,12 +9,10 @@ namespace EndPoint.Site
             if (!IsPostBack)
             {
                 string message = "Error occurred!";
-                string script = $"alert('{message}'); window.location.href = 'Default.aspx';";
+                string script = $"alert('{message}'); setTimeout(function() {{ window.location.href = 'Default.aspx'; }}, 3000);";
 
                 ClientScript.RegisterStartupScript(this.GetType(), "SimplePopup", script, true);
             }
         }
-
-
     }
 }
