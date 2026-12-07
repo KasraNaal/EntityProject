@@ -30,7 +30,9 @@ public static class ExceptionLogHelper
         }
         catch (Exception)
         {
+            HttpResponse response = HttpContext.Current.Response;
 
+            response.Redirect("Error.aspx");
         }
     }
 }
