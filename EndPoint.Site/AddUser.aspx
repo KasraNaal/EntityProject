@@ -83,7 +83,6 @@
                     </div>
 
 
-                    <asp:Label ID="lblMessege" runat="server" ValidationGroup="RegisterGroup"></asp:Label>
 
 
                 </div>
