@@ -36,8 +36,7 @@ namespace EndPoint.Site
 
                     Response.Redirect($"EditUser.aspx?id={userId}");
                 }
-            },
-            lblMessage
+            }
             );
         }
 

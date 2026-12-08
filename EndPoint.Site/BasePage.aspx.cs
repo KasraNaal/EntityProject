@@ -10,15 +10,14 @@ namespace EndPoint.Site
     {
         public IExceptionLogService exceptionLogService { get; set; }
 
-        protected void TryCatchException(Action action, Label label)
+        protected void TryCatchException(Action action)
         {
             try
             {
                 action();
             }
-            catch (AppException ex)
+            catch (AppException)
             {
-                label.ShowError(ex.Message);
             }
         }
     }

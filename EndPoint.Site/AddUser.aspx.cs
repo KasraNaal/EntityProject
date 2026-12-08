@@ -26,9 +26,7 @@ namespace EndPoint.Site
                 };
 
                 var message = userRegisterService.RegisterUser(user);
-                lblMessege.ShowError(message);
-            },
-            lblMessege
+            }
             );
 
         }

@@ -35,8 +35,8 @@ namespace EndPoint.Site
                     txtbUserName.Text = user.UserName;
                     txtbPassword.Attributes["value"] = user.Password;
                 }
-            },
-            lblMessege
+           }
+            
             );
 
         }
@@ -57,8 +57,8 @@ namespace EndPoint.Site
                 updateUser.Update(updateRequest);
                 Response.Redirect("Default.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
-            },
-            lblMessege
+            }
+            
             );
         }
 
