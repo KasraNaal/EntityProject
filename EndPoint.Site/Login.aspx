@@ -25,9 +25,7 @@
 
                     <div style="text-align: center">
                         <h4 class="card-title">Login</h4>
-
                     </div>
-
 
                     <ucv:ValidateInput runat="server" ID="txtbUserName"
                         LabelTitle="UserName: "
@@ -35,7 +33,6 @@
                         RequiredErrorMessage="This field is required"
                         RegexErrorMessage="a-z, A-Z and (@,#,$) are allowed"
                         RegexPattern="^[a-zA-Z@#$\d]+$" />
-
 
                     <ucv:ValidateInput ID="txtbPassword" runat="server"
                         LabelTitle="Password: "
@@ -45,20 +42,15 @@
                         RegexErrorMessage="lower, upper, number and (@,#,$) must be entered"
                         RegexPattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$])[a-zA-Z\d@#$]+$" />
 
-
                     <div style="text-align: center;">
                         <asp:Button ID="btnRegister" runat="server" Text="Register" class="btn-text theme-success" OnClick="btnRegister_Click" ValidationGroup="RegisterGroup" />
                         <asp:Button ID="btnLogin" runat="server" Text="Login" class="btn-text theme-primary" OnClick="btnLogin_Click" ValidationGroup="LoginGroup" />
                     </div>
 
-
-                    <br />
                     <asp:Label ID="lblMessage" runat="server"></asp:Label>
-
 
                 </div>
             </section>
-
         </div>
     </form>
 </body>

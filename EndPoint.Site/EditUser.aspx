@@ -12,6 +12,7 @@
     <title>EditUser</title>
     <script src="JS/app.js"></script>
 </head>
+
 <body>
     <form id="form1" runat="server">
 
@@ -22,10 +23,7 @@
 
                     <div style="text-align: center">
                         <h4 class="card-title">Edit User</h4>
-
                     </div>
-
-
 
                     <ucv:ValidateInput ID="txtbFirstName" runat="server"
                         LabelTitle="First Name: "
@@ -34,7 +32,6 @@
                         RegexErrorMessage="Enter a-z or A-Z"
                         RegexPattern="^[a-zA-Z]+$" />
 
-
                     <ucv:ValidateInput ID="txtbLastName" runat="server"
                         Label="Last Name: "
                         ValidationGroup="RegisterGroup"
@@ -42,16 +39,12 @@
                         RegexErrorMessage="Enter a-z or A-Z"
                         RegexPattern="^[a-zA-Z]+$" />
 
-
-
                     <ucv:ValidateInput ID="txtbUserName" runat="server"
                         LabelTitle="User Name: "
                         ValidationGroup="RegisterGroup"
                         RequiredErrorMessage="This field is required"
                         RegexErrorMessage="a-z, A-Z and (@,#,$) are allowed"
                         RegexPattern="^[a-zA-Z@#$\d]+$" />
-
-
 
                     <ucv:ValidateInput ID="txtbPassword" runat="server"
                         LabelTitle="Password: "
@@ -61,7 +54,6 @@
                         RegexErrorMessage="lower, upper, number and (@,#,$) must be entered"
                         RegexPattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$])[a-zA-Z\d@#$]+$" />
 
-
                     <ucc:CompareInput ID="txtbConfirmPassword" runat="server"
                         LabelTitle="Confirm Password: "
                         IsPassword="true"
@@ -70,15 +62,12 @@
                         CompareErrorMessage="not matched"
                         ControlToCompare="txtbPassword" />
 
-
                     <div style="text-align: center;">
                         <asp:Button ID="Back" runat="server" Text="Back" class="btn-text theme-danger" ValidationGroup="GuideGroup" OnClick="Back_Click" Style="height: 26px" />
                         <asp:Button ID="btnEditUser" runat="server" Text="Edit" ValidationGroup="RegisterGroup" class="btn-text theme-primary" OnClick="btnSubmitUser_Click" />
                     </div>
 
-
                     <asp:Label ID="lblMessege" runat="server" ValidationGroup="RegisterGroup"></asp:Label>
-
 
                 </div>
             </section>

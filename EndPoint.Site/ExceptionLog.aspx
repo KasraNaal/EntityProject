@@ -8,6 +8,7 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
     <title>ExceptionLog</title>
 </head>
+
 <body>
     <form id="form1" runat="server">
 
@@ -142,15 +143,11 @@
 
                     <div class="text-center mt-3">
                         <asp:Button ID="btnBack" runat="server" Text="Back" class="btn-text theme-danger" ValidationGroup="BackGroup" OnClick="btnBack_Click" />
-                        <br />
                     </div>
-
                 </div>
 
             </section>
-
         </div>
-
     </form>
 </body>
 </html>
