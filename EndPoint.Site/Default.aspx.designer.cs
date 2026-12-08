@@ -42,22 +42,13 @@ namespace EndPoint.Site
         protected global::System.Web.UI.WebControls.Button btnLog;
 
         /// <summary>
-        /// lblSearchUser control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSearchUser;
-
-        /// <summary>
         /// txtbSearchUserName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtbSearchUserName;
+        protected global::EndPoint.Site.Component.OptionalInput txtbSearchUserName;
 
         /// <summary>
         /// AddUser control.
