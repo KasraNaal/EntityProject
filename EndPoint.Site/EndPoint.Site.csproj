@@ -93,6 +93,10 @@
   <ItemGroup>
     <Content Include="AddUser.aspx" />
     <Content Include="BasePage.aspx" />
+    <Content Include="Component\Password.ascx" />
+    <Content Include="Component\CompareInput.ascx" />
+    <Content Include="Component\OptionalInput.ascx" />
+    <Content Include="Component\ValidateInput.ascx" />
     <Content Include="Default.aspx" />
     <Content Include="EditUser.aspx" />
     <Content Include="Error.aspx" />
@@ -116,6 +120,34 @@
     </Compile>
     <Compile Include="BasePage.aspx.designer.cs">
       <DependentUpon>BasePage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Component\Password.ascx.cs">
+      <DependentUpon>Password.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Component\Password.ascx.designer.cs">
+      <DependentUpon>Password.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Component\CompareInput.ascx.cs">
+      <DependentUpon>CompareInput.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Component\CompareInput.ascx.designer.cs">
+      <DependentUpon>CompareInput.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Component\OptionalInput.ascx.cs">
+      <DependentUpon>OptionalInput.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Component\OptionalInput.ascx.designer.cs">
+      <DependentUpon>OptionalInput.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Component\ValidateInput.ascx.cs">
+      <DependentUpon>ValidateInput.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Component\ValidateInput.ascx.designer.cs">
+      <DependentUpon>ValidateInput.ascx</DependentUpon>
     </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
@@ -187,6 +219,7 @@
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
+  <PropertyGroup />
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
