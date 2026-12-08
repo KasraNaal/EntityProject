@@ -21,7 +21,7 @@
                 <div class="card-body">
 
                     <div style="text-align: center">
-                        <h4 class="card-title">Add User</h4>
+                        <h4 class="card-title">Edit User</h4>
 
                     </div>
 
