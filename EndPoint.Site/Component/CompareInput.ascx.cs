@@ -1,10 +1,13 @@
-﻿using System.Web.UI;
+﻿using System;
+using System.Web.UI;
 
 namespace EndPoint.Site.Component
 {
     [ValidationProperty("Text")]
     public partial class CompareInput : System.Web.UI.UserControl
     {
+        public string ControlToCompare { get; set; }
+        
         public string LabelTitle
         {
             get => lblTitle.Text;
@@ -36,12 +39,6 @@ namespace EndPoint.Site.Component
             set => cvInput.ErrorMessage = value;
         }
 
-        public string ControlToCompare
-        {
-            get => cvInput.ControlToCompare;
-            set => cvInput.ControlToCompare = value;
-        }
-
         public string ValidationGroup
         {
             get => ucPassword.ValidationGroup;
@@ -51,6 +48,21 @@ namespace EndPoint.Site.Component
                 rfvInput.ValidationGroup = value;
                 cvInput.ValidationGroup = value;
             }
+        }
+
+        protected override void OnPreRender(EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(ControlToCompare))
+            {
+                Control targetControl = NamingContainer?.FindControl(ControlToCompare) ?? Page?.FindControl(ControlToCompare);
+
+                if (targetControl is not null)
+                {
+                    cvInput.ControlToCompare = targetControl.UniqueID;
+                }
+            }
+
+            base.OnPreRender(e);
         }
     }
 }
