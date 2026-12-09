@@ -2,6 +2,7 @@
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
 using System;
+
 using static EntityProject.Application.UserManagment.IUpdateUser;
 
 namespace EndPoint.Site
@@ -33,12 +34,9 @@ namespace EndPoint.Site
                     txtbFirstName.Text = person.FirstName;
                     txtbLastName.Text = person.LastName;
                     txtbUserName.Text = user.UserName;
-                    txtbPassword.Attributes["value"] = user.Password;
+                    txtbPassword.Text = user.Password;
                 }
-           }
-            
-            );
-
+            });
         }
 
         protected void btnSubmitUser_Click(object sender, EventArgs e)
