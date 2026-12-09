@@ -4,11 +4,11 @@ using EndPoint.Site.Helper;
 using EntityProject.Application.Interface;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
-using EntityProject.Domain.Entities;
 using EntityProject.Persistence.Context;
 using EntityProject.Persistence.DataAccess;
 using System;
-using System.Web;
+using System.IO;
+
 
 namespace EndPoint.Site
 {
@@ -65,11 +65,37 @@ namespace EndPoint.Site
         protected void Application_Error(object sender, EventArgs e)
         {
             var exception = Server.GetLastError()?.GetBaseException();
-            if (exception != null)
+
+            if (exception == null) return;
+
+            Server.ClearError();
+
+            try
             {
-                Server.ClearError();
                 ExceptionLogHelper.ExceptionHelper(exception);
             }
+            catch (Exception ex)
+            {
+                string folderPath = Server.MapPath("~/Errors");
+
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                string fileName = $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}.txt";
+                string filePath = Path.Combine(folderPath, fileName);
+
+                string exceptionDetails = $@"Date: {DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}
+                                         Exception Type: {ex.GetType().Name}
+                                         Message: {ex.Message}
+                                         StackTrace: {ex.StackTrace}";
+
+                File.WriteAllText(filePath, exceptionDetails);
+            }
+
+            Response.Redirect("/Error.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
 
         protected void Session_End(object sender, EventArgs e)

@@ -3,7 +3,6 @@ using Autofac.Integration.Web;
 using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
 using System;
-using System.IO;
 using System.Web;
 
 namespace EndPoint.Site.Helper
@@ -28,26 +27,6 @@ namespace EndPoint.Site.Helper
                 StackTrace = exception.ToString(),
                 CreatedAt = DateTime.Now
             });
-
-            string folderPath = context.Server.MapPath("~/Errors");
-
-            if (!Directory.Exists(folderPath))
-            {
-                Directory.CreateDirectory(folderPath);
-            }
-
-            string fileName = $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}.txt";
-            string filePath = Path.Combine(folderPath, fileName);
-
-            string exceptionDetails = $@"Date: {DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}
-                                         Exception Type: {exception.GetType().Name}
-                                         Message: {exception.Message}
-                                         StackTrace: {exception.StackTrace}";
-
-            File.WriteAllText(filePath, exceptionDetails);
-
-            context.Response.Redirect("/Error.aspx", false);
-            context.ApplicationInstance.CompleteRequest();
         }
     }
 }
