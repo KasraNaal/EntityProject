@@ -1,5 +1,4 @@
-﻿using EndPoint.Site.Extensions;
-using EntityProject.Application.UserManagment;
+﻿using EntityProject.Application.UserManagment;
 using System;
 
 namespace EndPoint.Site
