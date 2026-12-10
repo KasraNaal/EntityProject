@@ -1,8 +1,8 @@
 ﻿using EndPoint.Site.Extensions;
+using EndPoint.Site.Helper;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
 using System;
-
 using static EntityProject.Application.UserManagment.IUpdateUser;
 
 namespace EndPoint.Site
@@ -25,17 +25,18 @@ namespace EndPoint.Site
 
                 if (user == null)
                 {
-                    Response.Redirect("Default.aspx");
+                    Session["ErrorMessage"] = "User not found.";
+                    Response.Redirect("Default.aspx", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
                 }
-                else
-                {
-                    var person = personDataAccess.GetById(user.PersonId);
 
-                    txtbFirstName.Text = person.FirstName;
-                    txtbLastName.Text = person.LastName;
-                    txtbUserName.Text = user.UserName;
-                    txtbPassword.Text = user.Password;
-                }
+                var person = personDataAccess.GetById(user.PersonId);
+
+                txtbFirstName.Text = person.FirstName;
+                txtbLastName.Text = person.LastName;
+                txtbUserName.Text = user.UserName;
+                txtbPassword.Text = user.Password;
             });
         }
 
@@ -53,11 +54,10 @@ namespace EndPoint.Site
                 };
 
                 updateUser.Update(updateRequest);
+                Session["Message"] = "User updated successfully";
                 Response.Redirect("Default.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
-            }
-            
-            );
+            });
         }
 
         protected void Back_Click(object sender, EventArgs e)
