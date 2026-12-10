@@ -1,8 +1,8 @@
-﻿using EndPoint.Site.Extensions;
-using EntityProject.Application.Exceptions;
+﻿using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
 using System;
-using System.Web.UI.WebControls;
+using EndPoint.Site.Helper;
+
 
 namespace EndPoint.Site
 {
@@ -16,8 +16,28 @@ namespace EndPoint.Site
             {
                 action();
             }
-            catch (AppException)
+            catch (AppException ex)
             {
+                Toast.Error(this, ex.Message);
+            }
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+
+            if (Session["Message"] is not null)
+            {
+                string message = Session["Message"].ToString();
+                Session.Remove("Message");
+                Toast.Success(this, message);
+            }
+
+            if (Session["ErrorMessage"] is not null)
+            {
+                string errorMessage = Session["ErrorMessage"].ToString();
+                Session.Remove("ErrorMessage");
+                Toast.Error(this, errorMessage);
             }
         }
     }
