@@ -1,5 +1,6 @@
 ﻿using EntityProject.Application.UserManagment;
 using System;
+using EndPoint.Site.Helper;
 
 namespace EndPoint.Site
 {
@@ -9,7 +10,12 @@ namespace EndPoint.Site
 
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (Session["Message"] is not null)
+            {
+                string message = Session["Message"].ToString();
+                Session.Remove("Message");
+                Toast.Success(this, message);
+            }
         }
 
         protected void btnSubmitUser_Click(object sender, EventArgs e)
@@ -25,9 +31,9 @@ namespace EndPoint.Site
                 };
 
                 var message = userRegisterService.RegisterUser(user);
-            }
-            );
 
+                Toast.Success(this, "User added successfully");
+            });
         }
 
         protected void Back_Click(object sender, EventArgs e)
