@@ -8,11 +8,15 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous" />
+    <link href="Css/Toast.css" rel="stylesheet" />
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
     <title>User</title>
 </head>
 
 <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script src="JS/Toast.js"></script>
+
     <form id="GetUser" runat="server">
         <div style="width: fit-content; margin: 40px auto; text-align: left;">
 

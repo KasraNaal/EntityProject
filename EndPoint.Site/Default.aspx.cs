@@ -1,4 +1,5 @@
-﻿using EntityProject.Application.UserManagment;
+﻿using EndPoint.Site.Helper;
+using EntityProject.Application.UserManagment;
 using System;
 using System.Linq;
 using System.Web.UI.WebControls;
@@ -28,6 +29,9 @@ namespace EndPoint.Site
 
                     deleteUser.Delete(userId);
 
+                    Toast.Error(this, "User deleted successfully");
+
+                    dgvShowUsers.DataBind();
                 }
 
                 else if (e.CommandName == "EditUser")
@@ -36,8 +40,7 @@ namespace EndPoint.Site
 
                     Response.Redirect($"EditUser.aspx?id={userId}");
                 }
-            }
-            );
+            });
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)
