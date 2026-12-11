@@ -7,8 +7,7 @@ namespace EndPoint.Site.Helper;
 public enum MessageTypes
 {
     Success,
-    Error,
-    Info
+    Error
 }
 
 public static class Toast
@@ -23,10 +22,6 @@ public static class Toast
         Show(page, message, MessageTypes.Error, duration);
     }
 
-    public static void Info(Page page, string message, int duration = 4000)
-    {
-        Show(page, message, MessageTypes.Info, duration);
-    }
 
     private static void Show(Page page, string message, MessageTypes type, int duration)
     {
@@ -48,6 +43,6 @@ public static class Toast
         else
         {
             page.ClientScript.RegisterStartupScript(page.GetType(), key, script, true);
+        }
     }
-}
 }
