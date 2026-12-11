@@ -41,8 +41,13 @@ public static class Toast
         string key = "Toast_" + Guid.NewGuid().ToString("N");
 
         if (ScriptManager.GetCurrent(page) is not null)
+        {
             ScriptManager.RegisterStartupScript(page, page.GetType(), key, script, true);
+        }
+
         else
+        {
             page.ClientScript.RegisterStartupScript(page.GetType(), key, script, true);
     }
+}
 }
