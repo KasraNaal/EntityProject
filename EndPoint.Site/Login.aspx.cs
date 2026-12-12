@@ -6,7 +6,7 @@ using EndPoint.Site.Extensions;
 
 namespace EndPoint.Site
 {
-    public partial class Login : System.Web.UI.Page
+    public partial class Login : BasePage
     {
         public ILogin login { get; set; }
         public IExceptionLogService exceptionLogService { get; set; }
