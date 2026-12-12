@@ -29,9 +29,9 @@ namespace EndPoint.Site
 
                     deleteUser.Delete(userId);
 
-                    Toast.Error(this, "User deleted successfully");
+                    Toast.Success(this, "User deleted successfully");
 
-                    dgvShowUsers.DataBind();
+                    LoadUsers();
                 }
 
                 else if (e.CommandName == "EditUser")
@@ -91,8 +91,9 @@ namespace EndPoint.Site
 
         protected void btnLogOut_Click(object sender, EventArgs e)
         {
-
-            Response.Redirect("Login.aspx");
+            Session["Message"] = "Logged out!";
+            Response.Redirect("Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
 
         protected void btnLog_Click(object sender, EventArgs e)

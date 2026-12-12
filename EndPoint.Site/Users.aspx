@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="EndPoint.Site.Default" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Users.aspx.cs" Inherits="EndPoint.Site.Default" %>
 
 <%@ Register Src="~/Component/OptionalInput.ascx" TagPrefix="uc1" TagName="OptionalInput" %>
 

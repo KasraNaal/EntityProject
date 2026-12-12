@@ -99,7 +99,7 @@
     <Content Include="Component\OptionalInput.ascx" />
     <Content Include="Component\ValidateInput.ascx" />
     <Content Include="Css\Toast.css" />
-    <Content Include="Default.aspx" />
+    <Content Include="Users.aspx" />
     <Content Include="EditUser.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="ExceptionLog.aspx" />
@@ -152,12 +152,12 @@
     <Compile Include="Component\ValidateInput.ascx.designer.cs">
       <DependentUpon>ValidateInput.ascx</DependentUpon>
     </Compile>
-    <Compile Include="Default.aspx.cs">
-      <DependentUpon>Default.aspx</DependentUpon>
+    <Compile Include="Users.aspx.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Default.aspx.designer.cs">
-      <DependentUpon>Default.aspx</DependentUpon>
+    <Compile Include="Users.aspx.designer.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
     </Compile>
     <Compile Include="EditUser.aspx.cs">
       <DependentUpon>EditUser.aspx</DependentUpon>
