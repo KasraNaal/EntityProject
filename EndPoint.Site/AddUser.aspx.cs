@@ -10,12 +10,7 @@ namespace EndPoint.Site
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["Message"] is not null)
-            {
-                string message = Session["Message"].ToString();
-                Session.Remove("Message");
-                Toast.Success(this, message);
-            }
+            
         }
 
         protected void btnSubmitUser_Click(object sender, EventArgs e)
