@@ -2,19 +2,18 @@
 using System;
 using EntityProject.Domain.Entities;
 using EntityProject.Application.Exceptions;
-using EndPoint.Site.Extensions;
+using EndPoint.Site.Helper;
 
 namespace EndPoint.Site
 {
     public partial class Login : BasePage
     {
         public ILogin login { get; set; }
-        public IExceptionLogService exceptionLogService { get; set; }
         public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
@@ -30,15 +29,18 @@ namespace EndPoint.Site
                     Password = password
                 });
 
-                Response.Redirect("Default.aspx");
+                Session["Message"] = "Login successfull!";
+
+                Response.Redirect("Default.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
             }
             catch (AppException ex)
             {
-                lblMessage.ShowError(ex.Message);
+                Toast.Error(this, $"{ex.Message}");
             }
             catch (Exception ex)
             {
-                lblMessage.ShowError("An unexpected error occurred. Please try again later.");
+                Toast.Error(this, "An unexpected error occurred. Please try again later!");
 
                 exceptionLogService.LogException(new Log
                 {
