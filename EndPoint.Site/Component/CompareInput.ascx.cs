@@ -1,5 +1,5 @@
-﻿using System;
-using System.Web.UI;
+﻿using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace EndPoint.Site.Component
 {
@@ -50,30 +50,28 @@ namespace EndPoint.Site.Component
             }
         }
 
-        protected override void OnPreRender(EventArgs e)
+        protected void cvInput_ServerValidate(object source, ServerValidateEventArgs args)
         {
-            if (!string.IsNullOrEmpty(ControlToCompare))
+            if (string.IsNullOrEmpty(ControlToCompare))
             {
-                Control targetControl = NamingContainer?.FindControl(ControlToCompare) ?? Page?.FindControl(ControlToCompare);
-
-                if (targetControl is not null)
-                {
-                    Control ucp = targetControl.FindControl("ucPassword");
-                    Control realTextBox = ucp?.FindControl("txtbInput") ?? targetControl.FindControl("txtbInput");
-                    
-                    if (realTextBox is not null)
-                    {
-                        cvInput.ControlToCompare = "../" + targetControl.ID + "$" + realTextBox.ID;
-                    }
-
-                    else
-                    {
-                        cvInput.ControlToCompare = "../" + targetControl.ID + "$" + realTextBox.ID;
-                    }
-                }
+                args.IsValid = true;
+                return;
             }
 
-            base.OnPreRender(e);
+            Control targetControl = NamingContainer?.FindControl(ControlToCompare) ?? Page?.FindControl(ControlToCompare);
+
+            if (targetControl is ValidateInput validateInput)
+            {
+                args.IsValid = (args.Value == validateInput.Text);
+            }
+            else if (targetControl is ITextControl textControl)
+            {
+                args.IsValid = (args.Value == textControl.Text);
+            }
+            else
+            {
+                args.IsValid = false;
+            }
         }
     }
 }

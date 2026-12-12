@@ -9,6 +9,7 @@
     <asp:RequiredFieldValidator ID="rfvInput" runat="server"
         ControlToValidate="ucPassword" ForeColor="Red" Display="Dynamic" />
 
-    <asp:CompareValidator ID="cvInput" runat="server"
-        ControlToValidate="ucPassword" Operator="Equal" Type="String" ForeColor="Red" Display="Dynamic" EnableClientScript="false" />
-</div>
+    <asp:CustomValidator ID="cvInput" runat="server"
+        ControlToValidate="ucPassword" ForeColor="Red" Display="Dynamic"
+        OnServerValidate="cvInput_ServerValidate" />
+</div>  
