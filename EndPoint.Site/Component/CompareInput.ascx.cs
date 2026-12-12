@@ -58,10 +58,15 @@ namespace EndPoint.Site.Component
 
                 if (targetControl is not null)
                 {
-                    Control ucp = targetControl.FindControl("ucPassword)");
+                    Control ucp = targetControl.FindControl("ucPassword");
                     Control realTextBox = ucp?.FindControl("txtbInput") ?? targetControl.FindControl("txtbInput");
                     
                     if (realTextBox is not null)
+                    {
+                        cvInput.ControlToCompare = "../" + targetControl.ID + "$" + realTextBox.ID;
+                    }
+
+                    else
                     {
                         cvInput.ControlToCompare = "../" + targetControl.ID + "$" + realTextBox.ID;
                     }
