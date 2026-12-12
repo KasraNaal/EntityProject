@@ -34,7 +34,7 @@ namespace EndPoint.Site
 
         protected void btnBack_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Default.aspx");
+            Response.Redirect("User.aspx");
         }
     }
 }

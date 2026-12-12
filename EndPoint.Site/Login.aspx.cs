@@ -31,7 +31,7 @@ namespace EndPoint.Site
 
                 Session["Message"] = "Login successfull!";
 
-                Response.Redirect("Default.aspx", false);
+                Response.Redirect("User.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
             }
             catch (AppException ex)

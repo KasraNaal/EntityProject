@@ -62,7 +62,7 @@ namespace EndPoint.Site
 
         protected void Back_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Default.aspx");
+            Response.Redirect("User.aspx");
         }
     }
 }
