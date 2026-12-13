@@ -15,6 +15,9 @@ namespace EndPoint.Site
 
         protected void btnSubmitUser_Click(object sender, EventArgs e)
         {
+            if (!Page.IsValid)
+                return;
+
             TryCatchException(() =>
             {
                 UserRegisterRequest user = new UserRegisterRequest
