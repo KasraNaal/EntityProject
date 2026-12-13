@@ -134,8 +134,6 @@
                         <br />
                     </div>
 
-                    <asp:Label ID="lblMessage" runat="server"></asp:Label>
-
                 </div>
             </section>
         </div>

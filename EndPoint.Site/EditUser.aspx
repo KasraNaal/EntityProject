@@ -77,8 +77,6 @@
                         <asp:Button ID="btnEditUser" runat="server" Text="Edit" ValidationGroup="RegisterGroup" class="btn-text theme-primary" OnClick="btnSubmitUser_Click" />
                     </div>
 
-                    <asp:Label ID="lblMessege" runat="server" ValidationGroup="RegisterGroup"></asp:Label>
-
                 </div>
             </section>
         </div>

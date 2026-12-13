@@ -1,5 +1,4 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="EndPoint.Site.Login" %>
-
 <%@ Register Src="~/Component/ValidateInput.ascx" TagPrefix="ucv" TagName="ValidateInput" %>
 <%@ Register Src="~/Component/CompareInput.ascx" TagPrefix="ucc" TagName="CompareInput" %>
 
@@ -50,8 +49,6 @@
                         <asp:Button ID="btnRegister" runat="server" Text="Register" class="btn-text theme-success" OnClick="btnRegister_Click" ValidationGroup="RegisterGroup" />
                         <asp:Button ID="btnLogin" runat="server" Text="Login" class="btn-text theme-primary" OnClick="btnLogin_Click" ValidationGroup="LoginGroup" />
                     </div>
-
-                    <asp:Label ID="lblMessage" runat="server"></asp:Label>
 
                 </div>
             </section>
