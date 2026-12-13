@@ -11,7 +11,7 @@ namespace EndPoint.Site
 {
 
 
-    public partial class Default
+    public partial class Users
     {
 
         /// <summary>
@@ -48,7 +48,7 @@ namespace EndPoint.Site
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::EndPoint.Site.Component.OptionalInput txtbSearchUserName;
+        protected global::EndPoint.Site.Component.ValidateInput txtbSearchUserName;
 
         /// <summary>
         /// AddUser control.

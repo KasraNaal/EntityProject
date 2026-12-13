@@ -6,7 +6,7 @@ using System.Web.UI.WebControls;
 
 namespace EndPoint.Site
 {
-    public partial class Default : BasePage
+    public partial class Users : BasePage
     {
         public ISearchUsers searchUsers { get; set; }
         public IDeleteUser deleteUser { get; set; }
