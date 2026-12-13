@@ -96,7 +96,6 @@
     <Content Include="BasePage.aspx" />
     <Content Include="Component\Password.ascx" />
     <Content Include="Component\CompareInput.ascx" />
-    <Content Include="Component\OptionalInput.ascx" />
     <Content Include="Component\ValidateInput.ascx" />
     <Content Include="Css\Toast.css" />
     <Content Include="Users.aspx" />
@@ -137,13 +136,6 @@
     </Compile>
     <Compile Include="Component\CompareInput.ascx.designer.cs">
       <DependentUpon>CompareInput.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="Component\OptionalInput.ascx.cs">
-      <DependentUpon>OptionalInput.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Component\OptionalInput.ascx.designer.cs">
-      <DependentUpon>OptionalInput.ascx</DependentUpon>
     </Compile>
     <Compile Include="Component\ValidateInput.ascx.cs">
       <DependentUpon>ValidateInput.ascx</DependentUpon>
