@@ -12,5 +12,5 @@
         ControlToValidate="ucPassword" ForeColor="Red" Display="Dynamic" />
 
     <asp:RegularExpressionValidator ID="revInput" runat="server"
-        ControlToValidate="ucPassword" ForeColor="Red" Display="Dynamic" EnableClientScript="false" />
+        ControlToValidate="ucPassword" ForeColor="Red" Display="Dynamic" Enabled="false" />
 </div>

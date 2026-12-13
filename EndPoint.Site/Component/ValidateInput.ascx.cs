@@ -1,5 +1,4 @@
-﻿using System;
-using System.Web.UI;
+﻿using System.Web.UI;
 
 namespace EndPoint.Site.Component
 {
@@ -21,6 +20,12 @@ namespace EndPoint.Site.Component
         {
             get => ucPassword.IsPassword;
             set => ucPassword.IsPassword = value;
+        }
+
+        public bool IsRequired
+        {
+            get => rfvInput.Enabled;
+            set => rfvInput.Enabled = value;
         }
 
 

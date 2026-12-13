@@ -32,6 +32,7 @@
 
                     <ucv:ValidateInput ID="txtbFirstName" runat="server"
                         LabelTitle="First Name: "
+                        IsRequired="false"
                         ValidationGroup="RegisterGroup"
                         RequiredErrorMessage="This field is required"
                         RegexErrorMessage="Enter a-z or A-Z"
@@ -39,6 +40,7 @@
 
                     <ucv:ValidateInput ID="txtbLastName" runat="server"
                         LabelTitle="Last Name: "
+                        IsRequired="false"
                         ValidationGroup="RegisterGroup"
                         RequiredErrorMessage="This field is required"
                         RegexErrorMessage="Enter a-z or A-Z"
@@ -46,6 +48,7 @@
 
                     <ucv:ValidateInput ID="txtbUserName" runat="server"
                         LabelTitle="User Name: "
+                        IsRequired="false"
                         ValidationGroup="RegisterGroup"
                         RequiredErrorMessage="This field is required"
                         RegexErrorMessage="a-z, A-Z and (@,#,$) are allowed"
@@ -53,6 +56,7 @@
 
                     <ucv:ValidateInput ID="txtbPassword" runat="server"
                         LabelTitle="Password: "
+                        IsRequired="false"
                         IsPassword="true"
                         ValidationGroup="RegisterGroup"
                         RequiredErrorMessage="This field is required"
@@ -61,6 +65,7 @@
 
                     <ucc:CompareInput ID="txtbConfirmPassword" runat="server"
                         LabelTitle="Confirm Password: "
+                        IsReqired="false"
                         IsPassword="true"
                         ValidationGroup="RegisterGroup"
                         RequiredErrorMessage="This field is required"
