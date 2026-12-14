@@ -7,7 +7,8 @@ namespace EndPoint.Site.Helper;
 public enum MessageTypes
 {
     Success,
-    Error
+    Error,
+    Info
 }
 
 public static class Toast
@@ -20,6 +21,11 @@ public static class Toast
     public static void Error(Page page, string message, int duration = 4000)
     {
         Show(page, message, MessageTypes.Error, duration);
+    }
+
+    public static void Info(Page page, string message, int duration = 4000)
+    {
+        Show(page, message, MessageTypes.Info, duration);
     }
 
 
