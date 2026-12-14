@@ -56,11 +56,11 @@
     <Compile Include="PersonManagment\ISearchPerson.cs" />
     <Compile Include="UserManagment\DeleteUser.cs" />
     <Compile Include="Exceptions\AppException.cs" />
-    <Compile Include="UserManagment\ExceptionLogService.cs" />
+    <Compile Include="ExceptionManager\ExceptionLogService.cs" />
     <Compile Include="UserManagment\GetUserById.cs" />
     <Compile Include="UserManagment\IDeleteUser.cs" />
-    <Compile Include="UserManagment\IExceptionLogDataAccess.cs" />
-    <Compile Include="UserManagment\IExceptionLogService.cs" />
+    <Compile Include="ExceptionManager\IExceptionLogDataAccess.cs" />
+    <Compile Include="ExceptionManager\IExceptionLogService.cs" />
     <Compile Include="UserManagment\IGetUserById.cs" />
     <Compile Include="UserManagment\ILogin.cs" />
     <Compile Include="UserManagment\ISearchUsers.cs" />
