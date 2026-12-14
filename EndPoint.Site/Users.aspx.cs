@@ -10,6 +10,7 @@ namespace EndPoint.Site
     {
         public ISearchUsers searchUsers { get; set; }
         public IDeleteUser deleteUser { get; set; }
+        public IExceptionLogService exceptionLogServive { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -99,6 +100,13 @@ namespace EndPoint.Site
         protected void btnLog_Click(object sender, EventArgs e)
         {
             Response.Redirect("ExceptionLog.aspx");
+        }
+
+        protected void btnTryToLog_Click(object sender, EventArgs e)
+        {
+            int reLoggedFile = exceptionLogService.ReLog();
+
+            Toast.Success(this, $"{reLoggedFile} file(s) have been logged in database!");
         }
     }
 }
