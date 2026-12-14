@@ -16,6 +16,9 @@ namespace EndPoint.Site
         {
             if (!IsPostBack)
                 LoadUsers();
+
+            int unloggedException = exceptionLogService.GetAllLogs().Count();
+            Toast.Info(this, $"You have {unloggedException} unlogged exceptions!");
         }
 
         protected void dgvShowUsersRowCommand(object sender, GridViewCommandEventArgs e)
