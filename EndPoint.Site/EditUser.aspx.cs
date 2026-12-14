@@ -25,7 +25,7 @@ namespace EndPoint.Site
                 if (user == null)
                 {
                     Session["ErrorMessage"] = "User not found.";
-                    Response.Redirect("Default.aspx", false);
+                    Response.Redirect("Users.aspx", false);
                     Context.ApplicationInstance.CompleteRequest();
                     return;
                 }
