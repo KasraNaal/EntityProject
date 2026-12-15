@@ -9,7 +9,7 @@ namespace EndPoint.Site
             if (!IsPostBack)
             {
                 string message = "Error occurred!";
-                string script = $"alert('{message}'); setTimeout(function() {{ window.location.href = 'Default.aspx'; }}, 3000);";
+                string script = $"alert('{message}'); setTimeout(function() {{ window.location.href = 'Users.aspx'; }}, 3000);";
 
                 ClientScript.RegisterStartupScript(this.GetType(), "SimplePopup", script, true);
             }
