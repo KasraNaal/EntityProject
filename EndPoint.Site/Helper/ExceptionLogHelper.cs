@@ -14,23 +14,25 @@ namespace EndPoint.Site.Helper
         {
             try
             {
-            var context = HttpContext.Current;
-            if (context == null || exception == null) return;
+                var context = HttpContext.Current;
 
-            if (context.Request.Url.AbsolutePath.EndsWith("Error.aspx", StringComparison.OrdinalIgnoreCase))
-                return;
+                if (context == null || exception == null) 
+                    return;
 
-            var containerProvider = ((IContainerProviderAccessor)context.ApplicationInstance).ContainerProvider;
-            var createLog = containerProvider.RequestLifetime.Resolve<IExceptionLogService>();
+                if (context.Request.Url.AbsolutePath.EndsWith("Error.aspx", StringComparison.OrdinalIgnoreCase))
+                    return;
 
-            createLog.LogException(new Log
-            {
-                ExceptionType = exception.GetType().FullName,
-                Message = exception.Message,
-                StackTrace = exception.ToString(),
-                CreatedAt = DateTime.Now
-            });
-        }
+                var containerProvider = ((IContainerProviderAccessor)context.ApplicationInstance).ContainerProvider;
+                var createLog = containerProvider.RequestLifetime.Resolve<IExceptionLogService>();
+
+                createLog.LogException(new Log
+                {
+                    ExceptionType = exception.GetType().FullName,
+                    Message = exception.Message,
+                    StackTrace = exception.ToString(),
+                    CreatedAt = DateTime.Now
+                });
+            }
             catch (Exception ex)
             {
                 string folderPath = HttpContext.Current?.Server.MapPath("~/Errors");
@@ -49,5 +51,18 @@ namespace EndPoint.Site.Helper
                                          StackTrace: {ex.StackTrace}";
 
                 File.WriteAllText(filePath, exceptionDetails);
+
+
+                string appExceptionFileName = $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}_App.txt";
+                string appExceptionFilePath = Path.Combine(folderPath, appExceptionFileName);
+
+                string appExceptionDetails = $@"Date: {DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}
+                                         Exception Type: {exception.GetType().Name}
+                                         Message: {exception.Message}
+                                         StackTrace: {exception.StackTrace}";
+
+                File.WriteAllText(appExceptionFilePath, appExceptionDetails);
+            }
+        }
     }
 }
