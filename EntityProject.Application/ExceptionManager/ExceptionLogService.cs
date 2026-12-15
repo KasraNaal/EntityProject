@@ -27,14 +27,14 @@ public class ExceptionLogService(IExceptionLogDataAccess exceptionLogDataAccess)
         return exceptionLogDataAccess.GetAll();
     }
 
-    private readonly string _logFolderPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Errors");
+    public string LogFolderPath { get; } = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Errors");
 
     public int ReLog()
     {
-        if (!Directory.Exists(_logFolderPath))
+        if (!Directory.Exists(LogFolderPath))
             return 0;
 
-        string[] logFiles = Directory.GetFiles(_logFolderPath, "*.txt");
+        string[] logFiles = Directory.GetFiles(LogFolderPath, "*.txt");
         int syncedCount = 0;
 
         foreach (string filePath in logFiles)
