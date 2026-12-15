@@ -9,7 +9,7 @@ namespace EndPoint.Site
     public partial class Login : BasePage
     {
         public ILogin login { get; set; }
-        public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
+        public IExceptionLogService exceptionLogServices { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
