@@ -39,6 +39,13 @@ namespace EndPoint.Site
                 Session.Remove("ErrorMessage");
                 Toast.Error(this, errorMessage);
             }
+
+            if (Session["UnloggedExceptions"] is not null)
+            {
+                int unloggedException = (int)Session["UnloggedExceptions"];
+                Session.Remove("UnloggedExceptions");
+                Toast.Info(this, $"You have {unloggedException} unlogged exception(s)!");
+            }
         }
     }
 }
