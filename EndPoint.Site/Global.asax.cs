@@ -70,29 +70,8 @@ namespace EndPoint.Site
 
             Server.ClearError();
 
-            try
-            {
-                ExceptionLogHelper.ExceptionHelper(exception);
-            }
-            catch (Exception ex)
-            {
-                string folderPath = Server.MapPath("~/Errors");
+            ExceptionLogHelper.ExceptionHelper(exception);
 
-                if (!Directory.Exists(folderPath))
-                {
-                    Directory.CreateDirectory(folderPath);
-                }
-
-                string fileName = $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}.txt";
-                string filePath = Path.Combine(folderPath, fileName);
-
-                string exceptionDetails = $@"Date: {DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}
-                                         Exception Type: {ex.GetType().Name}
-                                         Message: {ex.Message}
-                                         StackTrace: {ex.StackTrace}";
-
-                File.WriteAllText(filePath, exceptionDetails);
-            }
 
             Response.Redirect("/Error.aspx", false);
             Context.ApplicationInstance.CompleteRequest();

@@ -3,6 +3,7 @@ using Autofac.Integration.Web;
 using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
 using System;
+using System.IO;
 using System.Web;
 
 namespace EndPoint.Site.Helper
@@ -11,6 +12,8 @@ namespace EndPoint.Site.Helper
     {
         public static void ExceptionHelper(Exception exception)
         {
+            try
+            {
             var context = HttpContext.Current;
             if (context == null || exception == null) return;
 
@@ -28,5 +31,23 @@ namespace EndPoint.Site.Helper
                 CreatedAt = DateTime.Now
             });
         }
+            catch (Exception ex)
+            {
+                string folderPath = HttpContext.Current?.Server.MapPath("~/Errors");
+
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                string fileName = $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}ـSystemException.txt";
+                string filePath = Path.Combine(folderPath, fileName);
+
+                string exceptionDetails = $@"Date: {DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}
+                                         Exception Type: {ex.GetType().Name}
+                                         Message: {ex.Message}
+                                         StackTrace: {ex.StackTrace}";
+
+                File.WriteAllText(filePath, exceptionDetails);
     }
 }
