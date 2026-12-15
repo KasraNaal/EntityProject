@@ -11,7 +11,12 @@ public class Log : IEntity
     public string StackTrace { get; set; }
     public DateTime CreatedAt { get; set; }
 
-    public Log(string exceptionType, string message, string stackTrace, DateTime? createAt)
+    public Log()
+    {
+        
+    }
+
+    public Log(string exceptionType, string message, string stackTrace, DateTime? createAt = null)
     {
         ExceptionType = exceptionType;
         Message = message;
