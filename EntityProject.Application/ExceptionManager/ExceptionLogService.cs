@@ -87,7 +87,7 @@ public class ExceptionLogService(IExceptionLogDataAccess exceptionLogDataAccess)
 
         string exceptionType = match.Groups["type"].Value.Trim();
         string message = match.Groups["message"].Value.Trim();
-        string stackTrace = match.Groups["stach"].Value.Trim();
+        string stackTrace = match.Groups["stack"].Value.Trim();
         DateTime createdAt = logCreateAt;
 
         return new Log(exceptionType, message, stackTrace, createdAt);
