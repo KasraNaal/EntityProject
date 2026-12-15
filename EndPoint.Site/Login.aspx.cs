@@ -1,8 +1,10 @@
-﻿using EntityProject.Application.UserManagment;
-using System;
-using EntityProject.Domain.Entities;
+﻿using EndPoint.Site.Helper;
 using EntityProject.Application.Exceptions;
-using EndPoint.Site.Helper;
+using EntityProject.Application.UserManagment;
+using EntityProject.Domain.Entities;
+using System;
+using System.IO;
+using System.Linq;
 
 namespace EndPoint.Site
 {
@@ -29,7 +31,11 @@ namespace EndPoint.Site
                     Password = password
                 });
 
+                string path = exceptionLogServices.LogFolderPath;
+                int unloggedException = (Directory.GetFiles(path, "*.txt")).Count();
+
                 Session["Message"] = "Login successfull!";
+                Session["UnloggedExceptions"] = unloggedException;
 
                 Response.Redirect("Users.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
