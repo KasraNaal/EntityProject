@@ -1,6 +1,5 @@
 ﻿using Autofac;
 using Autofac.Integration.Web;
-using EndPoint.Site.Helper;
 using EntityProject.Application.Interface;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
@@ -69,7 +68,7 @@ namespace EndPoint.Site
             if (exception == null) 
                 return;
 
-            ExceptionLogHelper.ExceptionHelper(exception);
+            EndPoint.Site.Error.SaveException(exception);
 
             Context.ApplicationInstance.CompleteRequest();
         }
