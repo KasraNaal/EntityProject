@@ -16,7 +16,7 @@ public class ExceptionLogService(IExceptionLogDataAccess exceptionLogDataAccess)
             exceptionLog.ExceptionType,
             exceptionLog.Message,
             exceptionLog.StackTrace,
-            DateTime.UtcNow
+            DateTime.Now
         );
 
         exceptionLogDataAccess.Create(log);
