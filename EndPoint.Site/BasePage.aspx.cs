@@ -1,7 +1,7 @@
 ﻿using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
 using System;
-using EndPoint.Site.Helper;
+using EndPoint.Site.ToastNotification;
 
 
 namespace EndPoint.Site

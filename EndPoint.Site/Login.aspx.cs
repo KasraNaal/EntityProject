@@ -1,4 +1,4 @@
-﻿using EndPoint.Site.Helper;
+﻿using EndPoint.Site.ToastNotification;
 using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
