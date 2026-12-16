@@ -21,9 +21,18 @@ namespace EndPoint.Site
                 return containerProvider;
             }
         }
+        public static IContainerProvider StaticContainerProvider
+        {
+            get
+            {
+                return containerProvider;
+            }
+        }
 
         protected void Application_Start(object sender, EventArgs e)
         {
+            EndPoint.Site.Error.Start();
+
             var builder = new ContainerBuilder();
 
             builder.RegisterType<DataBaseContext>().As<IDb>().InstancePerLifetimeScope();
@@ -81,6 +90,8 @@ namespace EndPoint.Site
         protected void Application_End(object sender, EventArgs e)
         {
             //Container?.Dispose();
+
+            EndPoint.Site.Error.Stop();
         }
     }
 }

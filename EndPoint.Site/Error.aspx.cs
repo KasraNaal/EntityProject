@@ -4,14 +4,21 @@ using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
 using System;
 using System.IO;
+using System.Threading;
 using System.Web;
 
 namespace EndPoint.Site
 {
     public partial class Error : System.Web.UI.Page
     {
+        private static Timer _timer;
+        private static readonly object _timerLock = new object();
+        private static bool _isRunning = false;
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            Start();
+
             if (!IsPostBack)
             {
                 string message = "Error occurred!";
@@ -19,6 +26,60 @@ namespace EndPoint.Site
 
                 ClientScript.RegisterStartupScript(this.GetType(), "SimplePopup", script, true);
             }
+        }
+
+        public static void Start()
+        {
+            lock (_timerLock)
+            {
+                if (_timer is not null)
+                    return;
+
+                _timer = new Timer(_ => Run(), null, TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(15));
+            }
+        }
+
+        private static void Run()
+        {
+            lock (_timerLock)
+            {
+                if (_isRunning)
+                    return;
+
+                _isRunning = true;
+            }
+
+            try
+            {
+                var containerProvider = Global.StaticContainerProvider;
+                if (containerProvider is null)
+                    return;
+
+                using (var scope = containerProvider.ApplicationContainer.BeginLifetimeScope())
+                {
+                    var logSercive = scope.Resolve<IExceptionLogService>();
+                    logSercive.ReLog();
+                }
+            }
+            catch
+            {
+
+            }
+            finally
+            {
+                lock (_timerLock)
+                    _isRunning = false;
+            }
+        }
+
+        public static void Stop()
+        {
+            lock (_timerLock)
+                if (_timer is not null)
+                {
+                    _timer.Dispose();
+                    _timer = null;
+                }
         }
 
         public static void SaveException(Exception exception)
