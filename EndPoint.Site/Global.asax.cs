@@ -66,14 +66,11 @@ namespace EndPoint.Site
         {
             var exception = Server.GetLastError()?.GetBaseException();
 
-            if (exception == null) return;
-
-            Server.ClearError();
+            if (exception == null) 
+                return;
 
             ExceptionLogHelper.ExceptionHelper(exception);
 
-
-            Response.Redirect("/Error.aspx", false);
             Context.ApplicationInstance.CompleteRequest();
         }
 

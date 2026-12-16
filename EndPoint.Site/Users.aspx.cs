@@ -46,6 +46,8 @@ namespace EndPoint.Site
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
+            throw new DivideByZeroException("Test");
+
             dgvShowUsers.PageIndex = 0;
             LoadUsers();
         }
