@@ -58,7 +58,7 @@ namespace EndPoint.Site
                 using (var scope = containerProvider.ApplicationContainer.BeginLifetimeScope())
                 {
                     var logSercive = scope.Resolve<IExceptionLogService>();
-                    logSercive.ReLog();
+                    logSercive.SyncLogToDatabase();
                 }
             }
             catch

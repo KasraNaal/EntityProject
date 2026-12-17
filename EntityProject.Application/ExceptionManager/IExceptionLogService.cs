@@ -7,6 +7,6 @@ public interface IExceptionLogService
 {
     void LogException(Log exceptionLog);
     List<Log> GetAllLogs();
-    int ReLog();
+    int SyncLogToDatabase();
     string LogFolderPath { get; }
 }

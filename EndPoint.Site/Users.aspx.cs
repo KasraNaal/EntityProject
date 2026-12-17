@@ -104,7 +104,7 @@ namespace EndPoint.Site
 
         protected void btnTryToLog_Click(object sender, EventArgs e)
         {
-            int reLoggedFile = exceptionLogService.ReLog();
+            int reLoggedFile = exceptionLogService.SyncLogToDatabase();
 
             Toast.Success(this, $"{reLoggedFile} file(s) have been logged in database!");
         }

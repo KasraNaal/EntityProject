@@ -29,7 +29,7 @@ public class ExceptionLogService(IExceptionLogDataAccess exceptionLogDataAccess)
 
     public string LogFolderPath { get; } = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Errors");
 
-    public int ReLog()
+    public int SyncLogToDatabase()
     {
         if (!Directory.Exists(LogFolderPath))
             return 0;
