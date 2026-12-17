@@ -92,4 +92,18 @@ public class ExceptionLogService(IExceptionLogDataAccess exceptionLogDataAccess)
 
         return new Log(exceptionType, message, stackTrace, createdAt);
     }
+
+    public void LogException(Exception exception)
+    {
+        if (exception is null) return;
+
+        var log = new Log
+        {
+            ExceptionType = exception.GetType().FullName,
+            Message = exception.Message,
+            StackTrace = exception.StackTrace
+        };
+
+        LogException(log);
+    }
 }

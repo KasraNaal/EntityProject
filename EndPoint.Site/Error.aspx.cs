@@ -97,13 +97,8 @@ namespace EndPoint.Site
                 var containerProvider = ((IContainerProviderAccessor)context.ApplicationInstance).ContainerProvider;
                 var createLog = containerProvider.RequestLifetime.Resolve<IExceptionLogService>();
 
-                createLog.LogException(new Log
-                {
-                    ExceptionType = exception.GetType().FullName,
-                    Message = exception.Message,
-                    StackTrace = exception.ToString(),
-                    CreatedAt = DateTime.Now
-                });
+
+                createLog.LogException(exception);
             }
             catch (Exception ex)
             {
