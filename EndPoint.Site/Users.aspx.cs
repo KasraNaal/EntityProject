@@ -97,11 +97,9 @@ namespace EndPoint.Site
             Context.ApplicationInstance.CompleteRequest();
         }
 
-        protected void btnTryToLog_Click(object sender, EventArgs e)
+        protected void btnLog_Click(object sender, EventArgs e)
         {
-            int reLoggedFile = exceptionLogService.SyncLogToDatabase();
-
-            Toast.Success(this, $"{reLoggedFile} file(s) have been logged in database!");
+            Response.Redirect("ExceptionLog.aspx");
         }
     }
 }
