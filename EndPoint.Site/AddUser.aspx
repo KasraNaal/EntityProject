@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.Site.AddUser" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddUser.aspx.cs" Inherits="EndPoint.Site.AddUser" %>
 <%@ Register Src="~/Component/ValidateInput.ascx" TagPrefix="ucv" TagName="ValidateInput" %>
 <%@ Register Src="~/Component/CompareInput.ascx" TagPrefix="ucc" TagName="CompareInput" %>
 
@@ -6,27 +6,42 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NovaDesk - Create account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Vazirmatn:wght@400..700&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous" />
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
-    <link href="Styles/Style.css" rel="stylesheet" />
     <link href="Css/Toast.css" rel="stylesheet" />
-    <title>Add User</title>
+    <link href="Css/Theme.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="ui-body">
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script src="JS/Toast.js"></script>
 
     <form id="form1" runat="server">
-        <script src="JS/Toast.js"></script>
+        <main class="ui-stage">
+            <div class="ui-page ui-page-auth">
 
-        <div style="width: 450px; margin: 40px auto; text-align: left;">
+                <div class="ui-auth-brand">
+                    <span class="ui-brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+                            <path d="m2 12 10 5 10-5"></path>
+                            <path d="m2 17 10 5 10-5"></path>
+                        </svg>
+                    </span>
+                    <span class="ui-brand-name">Nova<span>Desk</span></span>
+                </div>
 
-            <section class="card" style="max-width: 320px">
-                <div class="card-body">
-
-                    <div style="text-align: center">
-                        <h4 class="card-title">Add User</h4>
-                    </div>
+                <section class="ui-card ui-card-auth">
+                    <header class="ui-card-head">
+                        <h1 class="ui-title">Create account</h1>
+                        <p class="ui-subtitle">Add a new member to your workspace.</p>
+                    </header>
 
                     <ucv:ValidateInput ID="txtbFirstName" runat="server"
                         LabelTitle="First Name: "
@@ -65,17 +80,18 @@
                         CompareErrorMessage="not matched"
                         ControlToCompare="txtbPassword" />
 
-                    <div style="text-align: center;">
-                        <asp:Button ID="Back" runat="server" Text="Back" class="btn-text theme-danger" OnClick="Back_Click" ValidationGroup="GuideGroup" />
-                        <asp:Button ID="btnAddUser" runat="server" Text="Add" ValidationGroup="RegisterGroup" class="btn-text theme-primary" OnClick="btnSubmitUser_Click" />
+                    <div class="ui-actions">
+                        <asp:Button ID="Back" runat="server" Text="Back" CssClass="btn-text theme-ghost" OnClick="Back_Click" ValidationGroup="GuideGroup" />
+                        <asp:Button ID="btnAddUser" runat="server" Text="Add" ValidationGroup="RegisterGroup" CssClass="btn-text theme-primary" OnClick="btnSubmitUser_Click" />
                     </div>
+                </section>
 
-                </div>
-            </section>
-
-        </div>
+                <p class="ui-footnote">Secure workspace access</p>
+            </div>
+        </main>
     </form>
 
     <script src="JS/app.js"></script>
+    <script src="JS/Theme.js"></script>
 </body>
 </html>
