@@ -54,7 +54,7 @@ namespace EndPoint.Site
 
                 updateUser.Update(updateRequest);
                 Session["Message"] = "User updated successfully";
-                Response.Redirect("Default.aspx", false);
+                Response.Redirect("Users.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
             });
         }
