@@ -97,11 +97,6 @@ namespace EndPoint.Site
             Context.ApplicationInstance.CompleteRequest();
         }
 
-        protected void btnLog_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("ExceptionLog.aspx");
-        }
-
         protected void btnTryToLog_Click(object sender, EventArgs e)
         {
             int reLoggedFile = exceptionLogService.SyncLogToDatabase();

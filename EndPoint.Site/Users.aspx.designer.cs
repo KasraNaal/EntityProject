@@ -69,15 +69,6 @@ namespace EndPoint.Site
         protected global::System.Web.UI.WebControls.Button btnSearch;
 
         /// <summary>
-        /// btnTryToLog control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnTryToLog;
-
-        /// <summary>
         /// dgvShowUsers control.
         /// </summary>
         /// <remarks>
