@@ -147,6 +147,8 @@
     <Compile Include="Component\ValidateInput.ascx.designer.cs">
       <DependentUpon>ValidateInput.ascx</DependentUpon>
     </Compile>
+    <Compile Include="Navigation\AppPages.cs" />
+    <Compile Include="Navigation\PageInfoModel.cs" />
     <Compile Include="Users.aspx.cs">
       <DependentUpon>Users.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -213,6 +215,7 @@
       <Name>EntityProject.Persistence</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
