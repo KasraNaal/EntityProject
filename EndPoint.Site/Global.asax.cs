@@ -1,12 +1,14 @@
 ﻿using Autofac;
 using Autofac.Integration.Web;
+using EntityProject.Application.FluentValidation;
 using EntityProject.Application.Interface;
 using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
+using EntityProject.Domain.Entities;
 using EntityProject.Persistence.Context;
 using EntityProject.Persistence.DataAccess;
 using System;
-using System.IO;
+using FluentValidation;
 
 
 namespace EndPoint.Site
@@ -49,6 +51,9 @@ namespace EndPoint.Site
             builder.RegisterType<EntityProject.Application.UserManagment.Login>().As<ILogin>().InstancePerLifetimeScope();
             builder.RegisterType<ExceptionLogDataAccess>().As<IExceptionLogDataAccess>().InstancePerLifetimeScope();
             builder.RegisterType<ExceptionLogService>().As<IExceptionLogService>().InstancePerLifetimeScope();
+            builder.RegisterType<CreateUserValidator>().As<FluentValidation.IValidator<User>>().InstancePerLifetimeScope();
+            builder.RegisterType<CreatePersonValidator>().As<FluentValidation.IValidator<Person>>().InstancePerLifetimeScope();
+            builder.RegisterAssemblyTypes(typeof(CreatePersonValidator).Assembly).Where(t => t.IsClosedTypeOf(typeof(IValidator<>))).AsImplementedInterfaces().InstancePerLifetimeScope();
 
             var container = builder.Build();
 
