@@ -2,6 +2,8 @@
 using EntityProject.Application.UserManagment;
 using System;
 using EndPoint.Site.ToastNotification;
+using EndPoint.Site.Navigation;
+using System.Web;
 
 
 namespace EndPoint.Site
@@ -46,6 +48,22 @@ namespace EndPoint.Site
                 Session.Remove("UnloggedExceptions");
                 Toast.Info(this, $"You have {unloggedException} unlogged exception(s)!");
             }
+        }
+
+        protected void NavigateTo(PageInfoModel pageInfo)
+        {
+            if (pageInfo is null) return;
+
+            string url = pageInfo.BuildUrl();
+
+            if (pageInfo.UseServerTranser)
+            {
+                Server.Transfer(pageInfo.VirtualPath, preserveForm: false);
+                return;
+            }
+
+            Response.Redirect(url, endResponse: false);
+            HttpContext.Current.ApplicationInstance.CompleteRequest();
         }
     }
 }
