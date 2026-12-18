@@ -2,7 +2,7 @@
 
 namespace EntityProject.Application.UserManagment;
 
-public class Validation : IUserValidation
+public sealed class Validation : IUserValidation
 {
     public string PasswordValidation(string password)
     {

@@ -3,7 +3,7 @@ using EntityProject.Domain.Entities;
 
 namespace EntityProject.Application.UserManagment;
 
-public class Login(IUserDataAccess userDataAccess) : ILogin
+public sealed class Login(IUserDataAccess userDataAccess) : ILogin
 {
     User ILogin.Login(ILogin.Request request)
     {

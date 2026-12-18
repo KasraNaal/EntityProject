@@ -9,7 +9,7 @@ using static EntityProject.Application.UserManagment.ISearchUsers;
 
 namespace EntityProject.Persistence.DataAccess;
 
-public class SearchUsers(IDb db, ISearchPerson searchPerson) : ISearchUsers
+public sealed class SearchUsers(IDb db, ISearchPerson searchPerson) : ISearchUsers
 {
     public IQueryable<User> Respond(Request request)
     {

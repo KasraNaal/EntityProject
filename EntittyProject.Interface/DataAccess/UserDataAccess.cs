@@ -5,7 +5,7 @@ using EntityProject.Domain.Entities;
 
 namespace EntityProject.Persistence.DataAccess;
 
-public class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
+public sealed class UserDataAccess(IDb db, ISearchUsers searchUsers) : IUserDataAccess
 {
     public void Add(User user)
     {

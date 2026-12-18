@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace EntityProject.Application.UserManagment;
 
-public class ExceptionLogService(IExceptionLogDataAccess exceptionLogDataAccess) : IExceptionLogService
+public sealed class ExceptionLogService(IExceptionLogDataAccess exceptionLogDataAccess) : IExceptionLogService
 {
     public void LogException(Log exceptionLog)
     {

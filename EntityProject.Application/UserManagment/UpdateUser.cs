@@ -4,7 +4,7 @@ using static EntityProject.Application.UserManagment.IUpdateUser;
 
 namespace EntityProject.Application.UserManagment;
 
-public class UpdateUser(IUserDataAccess userDataAccess, IDb db, IPersonDataAccess personDataAccess) : IUpdateUser
+public sealed class UpdateUser(IUserDataAccess userDataAccess, IDb db, IPersonDataAccess personDataAccess) : IUpdateUser
 {
     void IUpdateUser.Update(UpdateRequest updateRequest)
     {

@@ -5,7 +5,7 @@ using EntityProject.Domain.Entities;
 
 namespace EntityProject.Persistence.DataAccess;
 
-public class PersonDataAccess(ISearchPerson searchPerson, IDb db) : IPersonDataAccess
+public sealed class PersonDataAccess(ISearchPerson searchPerson, IDb db) : IPersonDataAccess
 {
     public void Delete(Person person)
     {

@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace EntityProject.Persistence.DataAccess;
 
-public class ExceptionLogDataAccess(IDb db) : IExceptionLogDataAccess
+public sealed class ExceptionLogDataAccess(IDb db) : IExceptionLogDataAccess
 {
     public void Create(Log exceptionLog)
     {

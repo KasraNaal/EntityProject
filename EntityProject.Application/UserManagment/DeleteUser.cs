@@ -5,7 +5,7 @@ using EntityProject.Application.PersonManagment;
 
 namespace EntityProject.Application.UserManagment;
 
-public class Delete(
+public sealed class Delete(
     IUserDataAccess userDataAccess,
     IDb db,
     IPersonDataAccess personDataAccess) : IDeleteUser

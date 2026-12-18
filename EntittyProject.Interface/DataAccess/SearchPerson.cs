@@ -6,7 +6,7 @@ using EntityProject.Domain.Entities;
 
 namespace EntityProject.Persistence.DataAccess;
 
-public class SearchPerson(IDb db) : ISearchPerson
+public sealed class SearchPerson(IDb db) : ISearchPerson
 {
     public IQueryable<Person> Respond(ISearchPerson.Request request = null)
     {
