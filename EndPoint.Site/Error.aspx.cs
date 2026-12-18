@@ -1,7 +1,6 @@
 ﻿using Autofac;
 using Autofac.Integration.Web;
 using EntityProject.Application.UserManagment;
-using EntityProject.Domain.Entities;
 using System;
 using System.IO;
 using System.Threading;

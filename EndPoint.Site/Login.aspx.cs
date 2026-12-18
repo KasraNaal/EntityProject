@@ -1,4 +1,5 @@
-﻿using EndPoint.Site.ToastNotification;
+﻿using EndPoint.Site.Navigation;
+using EndPoint.Site.ToastNotification;
 using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
@@ -37,7 +38,8 @@ namespace EndPoint.Site
                 Session["Message"] = "Login successfull!";
                 Session["UnloggedExceptions"] = unloggedException;
 
-                Response.Redirect("Users.aspx", false);
+                //Response.Redirect("Users.aspx", false);
+                NavigateTo(AppPages.Users());
                 Context.ApplicationInstance.CompleteRequest();
             }
             catch (AppException ex)
@@ -60,7 +62,8 @@ namespace EndPoint.Site
 
         protected void btnRegister_Click(object sender, EventArgs e)
         {
-            Response.Redirect("AddUser.aspx");
+            //Response.Redirect("AddUser.aspx");
+            NavigateTo(AppPages.AddUser());
         }
     }
 }

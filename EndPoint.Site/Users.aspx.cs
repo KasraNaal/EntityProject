@@ -1,4 +1,5 @@
-﻿using EndPoint.Site.ToastNotification;
+﻿using EndPoint.Site.Navigation;
+using EndPoint.Site.ToastNotification;
 using EntityProject.Application.UserManagment;
 using System;
 using System.Linq;
@@ -39,7 +40,8 @@ namespace EndPoint.Site
                 {
                     int userId = Convert.ToInt32(e.CommandArgument);
 
-                    Response.Redirect($"EditUser.aspx?id={userId}");
+                    //Response.Redirect($"EditUser.aspx?id={userId}");
+                    NavigateTo(AppPages.EditUser(userId));
                 }
             });
         }
@@ -58,7 +60,8 @@ namespace EndPoint.Site
 
         protected void AddUser_Click(object sender, EventArgs e)
         {
-            Response.Redirect("AddUser.aspx");
+            //Response.Redirect("AddUser.aspx");
+            NavigateTo(AppPages.AddUser());
         }
 
         private void LoadUsers()
@@ -93,13 +96,15 @@ namespace EndPoint.Site
         protected void btnLogOut_Click(object sender, EventArgs e)
         {
             Session["Message"] = "Logged out!";
-            Response.Redirect("Login.aspx", false);
+            //Response.Redirect("Login.aspx", false);
+            NavigateTo(AppPages.Login());
             Context.ApplicationInstance.CompleteRequest();
         }
 
         protected void btnLog_Click(object sender, EventArgs e)
         {
-            Response.Redirect("ExceptionLog.aspx");
+            //Response.Redirect("ExceptionLog.aspx");
+            NavigateTo(AppPages.ExceptionLog());
         }
     }
 }
