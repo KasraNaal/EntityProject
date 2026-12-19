@@ -1,7 +1,7 @@
 ﻿using EntityProject.Application.UserManagment;
 using System;
 using System.Web.UI.WebControls;
-
+using static EndPoint.Site.Redirection.Glossary;
 
 namespace EndPoint.Site
 {
@@ -34,7 +34,7 @@ namespace EndPoint.Site
 
         protected void btnBack_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Users.aspx");
+            RedirectTo(User().Url);
         }
     }
 }

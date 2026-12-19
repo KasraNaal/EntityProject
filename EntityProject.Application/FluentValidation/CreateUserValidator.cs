@@ -13,7 +13,7 @@ public class CreateUserValidator : AbstractValidator<User>
             .NotEmpty().WithMessage("This field is required!")
             .MinimumLength(3).WithMessage("Enter over 3 characters.")
             .MaximumLength(20).WithMessage("Enter less than 20 characters.")
-            .Must(u => !u.Any(char.IsDigit)).WithMessage("Didits are not allowed.")
+            //.Must(u => !u.Any(char.IsDigit)).WithMessage("Didits are not allowed.")
             .Must(u => !u.Contains('@') || u.Contains('#') || u.Contains('!') || u.Contains('$')).WithMessage("Special characters not allowed");
 
         RuleFor(u => u.Password)

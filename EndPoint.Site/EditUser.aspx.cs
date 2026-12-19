@@ -3,6 +3,7 @@ using EntityProject.Application.PersonManagment;
 using EntityProject.Application.UserManagment;
 using System;
 using static EntityProject.Application.UserManagment.IUpdateUser;
+using static EndPoint.Site.Redirection.Glossary;
 
 namespace EndPoint.Site
 {
@@ -25,7 +26,8 @@ namespace EndPoint.Site
                 if (user == null)
                 {
                     Session["ErrorMessage"] = "User not found.";
-                    Response.Redirect("Users.aspx", false);
+                    //Response.Redirect("Users.aspx", false);
+                    RedirectTo(User().Url);
                     Context.ApplicationInstance.CompleteRequest();
                     return;
                 }
@@ -54,14 +56,16 @@ namespace EndPoint.Site
 
                 updateUser.Update(updateRequest);
                 Session["Message"] = "User updated successfully";
-                Response.Redirect("Users.aspx", false);
+                //Response.Redirect("Users.aspx", false);
+                RedirectTo(User().Url);
                 Context.ApplicationInstance.CompleteRequest();
             });
         }
 
         protected void Back_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Users.aspx");
+            //Response.Redirect("Users.aspx");
+            RedirectTo(User().Url);
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using EntityProject.Application.UserManagment;
 using System;
 using EndPoint.Site.ToastNotification;
+using static EndPoint.Site.Redirection.Glossary;
 
 namespace EndPoint.Site
 {
@@ -36,7 +37,7 @@ namespace EndPoint.Site
 
         protected void Back_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Users.aspx");
+            RedirectTo(User().Url);
         }
     }
 }
