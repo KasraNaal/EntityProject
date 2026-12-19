@@ -5,7 +5,7 @@ using System.Web.UI.WebControls;
 
 namespace EndPoint.Site
 {
-    public partial class ExceptionLog : System.Web.UI.Page
+    public partial class ExceptionLog : BasePage
     {
         public IExceptionLogDataAccess exceptionLogDataAccess { get; set; }
         protected void Page_Load(object sender, EventArgs e)
