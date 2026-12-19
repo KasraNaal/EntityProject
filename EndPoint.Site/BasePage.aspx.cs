@@ -2,7 +2,6 @@
 using EntityProject.Application.UserManagment;
 using System;
 using EndPoint.Site.ToastNotification;
-using EndPoint.Site.Navigation;
 using System.Web;
 
 
@@ -50,17 +49,8 @@ namespace EndPoint.Site
             }
         }
 
-        protected void NavigateTo(PageInfoModel pageInfo)
+        protected void RedirectTo(string url)
         {
-            if (pageInfo is null) return;
-
-            string url = pageInfo.BuildUrl();
-
-            if (pageInfo.UseServerTranser)
-            {
-                Server.Transfer(pageInfo.VirtualPath, preserveForm: false);
-                return;
-            }
 
             Response.Redirect(url, endResponse: false);
             HttpContext.Current.ApplicationInstance.CompleteRequest();
