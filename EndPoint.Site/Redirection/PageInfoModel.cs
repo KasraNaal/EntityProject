@@ -1,7 +1,7 @@
 ﻿using EndPoint.Site.Extensions;
 
 
-namespace EndPoint.Site.Navigation;
+namespace EndPoint.Site.Redirection;
 
 public class PageInfoModel
 {
