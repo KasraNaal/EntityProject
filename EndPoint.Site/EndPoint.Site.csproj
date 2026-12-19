@@ -147,8 +147,9 @@
     <Compile Include="Component\ValidateInput.ascx.designer.cs">
       <DependentUpon>ValidateInput.ascx</DependentUpon>
     </Compile>
-    <Compile Include="Navigation\AppPages.cs" />
-    <Compile Include="Navigation\PageInfoModel.cs" />
+    <Compile Include="Extensions\StringExtentions.cs" />
+    <Compile Include="Redirection\Glossary.cs" />
+    <Compile Include="Redirection\PageInfoModel.cs" />
     <Compile Include="Users.aspx.cs">
       <DependentUpon>Users.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
