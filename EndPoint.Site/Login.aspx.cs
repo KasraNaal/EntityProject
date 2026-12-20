@@ -3,8 +3,6 @@ using EntityProject.Application.Exceptions;
 using EntityProject.Application.UserManagment;
 using EntityProject.Domain.Entities;
 using System;
-using System.IO;
-using System.Linq;
 using static EndPoint.Site.Redirection.Glossary;
 
 namespace EndPoint.Site
@@ -33,10 +31,8 @@ namespace EndPoint.Site
                 });
 
                 string path = exceptionLogServices.LogFolderPath;
-                int unloggedException = (Directory.GetFiles(path, "*.txt")).Count();
 
                 Session["Message"] = "Login successfull!";
-                Session["UnloggedExceptions"] = unloggedException;
 
                 RedirectTo(User().Url);
                 Context.ApplicationInstance.CompleteRequest();
