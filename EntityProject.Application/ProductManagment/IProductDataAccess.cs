@@ -7,7 +7,8 @@ public interface IProductDataAccess
 {
     void Add(Product product);
     List<Product> GetAll();
-    void Delete(int productId);
-    void Update(Product product);
-    void GetById(int productId);
+    void Delete(Product product);
+    Product GetForUpdate(int productId);
+    Product GetById(int productId);
+    Product GetByProductName(string productName);
 }
