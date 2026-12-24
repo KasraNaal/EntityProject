@@ -66,7 +66,9 @@
     <Compile Include="PersonManagment\IPersonDataAccess.cs" />
     <Compile Include="PersonManagment\ISearchPerson.cs" />
     <Compile Include="ProductManagment\IProductDataAccess.cs" />
+    <Compile Include="ProductManagment\IProductRegisterService.cs" />
     <Compile Include="ProductManagment\ISearchProduct.cs" />
+    <Compile Include="ProductManagment\ProductRegisterService.cs" />
     <Compile Include="UserManagment\DeleteUser.cs" />
     <Compile Include="Exceptions\AppException.cs" />
     <Compile Include="ExceptionManager\ExceptionLogService.cs" />
