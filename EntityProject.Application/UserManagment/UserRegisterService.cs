@@ -6,15 +6,10 @@ using System.Linq;
 
 namespace EntityProject.Application.UserManagment;
 
-public sealed class UserRegisterService(IUserValidation userValidation, IUserDataAccess userDataAccess, IDb db, IIsUserExist userExist, IValidator<User> createUsernValidator, IValidator<Person> createPersonValidator) : IUserRegisterService
+public sealed class UserRegisterService(IUserDataAccess userDataAccess, IDb db, IIsUserExist userExist, IValidator<User> createUsernValidator, IValidator<Person> createPersonValidator) : IUserRegisterService
 {
     public string RegisterUser(UserRegisterRequest user)
     {
-        //var validationResult = userValidation.PasswordValidation(user.Password);
-
-        //if (validationResult != "Password confirmed")
-        //    return validationResult;
-
         var newPerson = new Person
         {
             FirstName = user.FirstName,
@@ -25,7 +20,6 @@ public sealed class UserRegisterService(IUserValidation userValidation, IUserDat
 
         if (!personValidation.IsValid)
             throw new AppException(personValidation.Errors.First().ErrorMessage);
-            //throw new AppException(string.Join(" | ", personValidation.Errors.Select(e => e.ErrorMessage)));
 
 
         var newUser = new User
@@ -39,7 +33,6 @@ public sealed class UserRegisterService(IUserValidation userValidation, IUserDat
 
         if (!userValidation.IsValid)
             throw new AppException(userValidation.Errors.First().ErrorMessage);
-        //throw new AppException(string.Join(" | ", userValidation.Errors.Select(e => e.ErrorMessage)));
 
         if (userExist.IsUserExist(user.UserName))
             throw new AppException("User already exist!");
